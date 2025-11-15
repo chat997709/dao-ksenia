@@ -1,0 +1,12 @@
+/* Base helpers for parallax layers */
+.parallax-container{ position: relative; overflow: hidden; }
+.parallax-layer{
+  position: absolute; inset: 0;
+  will-change: transform;
+  pointer-events: none;
+  transform: translate3d(0,0,0);
+}
+.parallax-img{ width: 100%; height: 100%; object-fit: cover; display: block; }
+@media (prefers-reduced-motion: reduce){
+  [data-parallax]{ transform: none !important; }
+}

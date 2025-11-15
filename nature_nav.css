@@ -1,0 +1,99 @@
+
+:root{
+  --wood-img: url('images/wood_light.svg');
+  --wood-ink: #1f1a15;
+  --wood-overlay: rgba(255,255,255,0.12);
+  --leaf-glow: rgba(255,255,255,0.22);
+}
+:root[data-theme="dark"]{
+  --wood-img: url('images/wood_dark.svg');
+  --wood-ink: #f3eee7;
+  --wood-overlay: rgba(0,0,0,0.18);
+  --leaf-glow: rgba(255,255,255,0.14);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme]){
+    --wood-img: url('images/wood_dark.svg');
+    --wood-ink: #f3eee7;
+    --wood-overlay: rgba(0,0,0,0.18);
+    --leaf-glow: rgba(255,255,255,0.14);
+  }
+}
+
+/* Header bar with natural wood texture */
+.site-header.nature-wood{
+  background: var(--wood-overlay), var(--wood-img);
+  background-size: auto 220px, 512px 512px;
+  background-repeat: repeat-x, repeat;
+  color: var(--wood-ink);
+  box-shadow: 0 8px 28px rgba(0,0,0,.18);
+  border-bottom: 1px solid rgba(0,0,0,.08);
+  transform-style: preserve-3d;
+}
+.site-header.nature-wood .container{
+  position: relative;
+}
+.site-header.nature-wood .brand{
+  color: var(--wood-ink);
+  text-shadow: 0 1px 0 rgba(255,255,255,0.18);
+}
+.site-header.nature-wood .nav a{
+  color: var(--wood-ink);
+  font-weight: 600;
+  padding: 10px 14px;
+  border-radius: 12px;
+  text-decoration: none;
+  backdrop-filter: saturate(120%) blur(0px);
+  transition: transform .15s ease, box-shadow .2s ease, background-color .2s ease, opacity .2s ease;
+  background: rgba(255,255,255,0.10);
+}
+:root[data-theme="dark"] .site-header.nature-wood .nav a{
+  background: rgba(0,0,0,0.10);
+}
+
+/* Wooden buttons */
+.btn-wood{
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 44px;
+  padding: 0 18px;
+  border-radius: 12px;
+  border: 0;
+  color: var(--wood-ink);
+  font-weight: 700;
+  cursor: pointer;
+  background-image: var(--wood-img);
+  background-size: 512px 512px;
+  background-repeat: repeat;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.25), inset 0 -2px 6px rgba(0,0,0,0.25), 0 8px 24px rgba(0,0,0,0.18);
+  transform-style: preserve-3d;
+  transition: transform .12s ease, box-shadow .2s ease, filter .2s ease;
+}
+.btn-wood:hover{
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.35), inset 0 -2px 8px rgba(0,0,0,0.3), 0 10px 28px rgba(0,0,0,0.2);
+}
+.btn-wood:active{
+  transform: translateY(1px) scale(0.997);
+}
+
+/* Subtle 3D tilt for header and wooden buttons */
+.nature-tilt{
+  will-change: transform;
+  transform: translateZ(0);
+  perspective: 900px;
+}
+.nature-tilt-child{
+  will-change: transform;
+  transform: translateZ(0);
+  transition: transform .12s ease;
+}
+
+/* optional light leaf glow strip */
+.header-leaf-glow{
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(1200px 140px at 60% 0%, var(--leaf-glow), transparent 65%);
+  mix-blend-mode: screen;
+}

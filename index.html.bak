@@ -1,0 +1,1128 @@
+﻿<!DOCTYPE html>
+<html lang="ru" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <meta
+      name="description"
+      content="Академия Дао — пространство живой практики для тела, дыхания и внимания."
+    />
+    <title>Академия Дао</title>
+    <script>
+      (function () {
+        var storageKey = 'dao-theme-preference';
+        var root = document.documentElement;
+        var preferredTheme = 'light';
+        try {
+          var storedTheme = localStorage.getItem(storageKey);
+          if (storedTheme === 'light' || storedTheme === 'dark') {
+            preferredTheme = storedTheme;
+          } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+            preferredTheme = 'dark';
+          }
+        } catch (error) {
+          if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+            preferredTheme = 'dark';
+          }
+        }
+        root.setAttribute('data-theme', preferredTheme);
+      })();
+    </script>
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3CradialGradient id='g' cx='32' cy='32' r='30' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0.1' stop-color='%23D7B36B'/%3E%3Cstop offset='0.7' stop-color='%236EA58B'/%3E%3Cstop offset='1' stop-color='%23181A1B'/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle cx='32' cy='32' r='30' fill='url(%23g)'/%3E%3Cpath d='M32 14a12 12 0 1 0 12 12 10 10 0 1 1-10 10 14 14 0 0 0-14 14' fill='none' stroke='%23EEE8DF' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Перейти к содержимому</a>
+    <header class="site-header" data-header>
+      <div class="header-inner">
+        <div class="brand">
+          <a class="brand__link" href="#hero" data-scroll-target="#hero"
+            >Академия Дао</a
+          >
+        </div>
+        <nav class="primary-nav" aria-label="Основная навигация">
+          <ul class="nav-list">
+            <li class="nav-list__item">
+              <a
+                class="nav-list__link"
+                href="#hero"
+                data-scroll-target="#hero"
+                >Главная</a
+              >
+            </li>
+            <li class="nav-list__item">
+              <a
+                class="nav-list__link"
+                href="#about"
+                data-scroll-target="#about"
+                >О практике</a
+              >
+            </li>
+            <li class="nav-list__item">
+              <a
+                class="nav-list__link"
+                href="#programs"
+                data-scroll-target="#programs"
+                >Программы</a
+              >
+            </li>
+            <li class="nav-list__item">
+              <a
+                class="nav-list__link"
+                href="#ceremonies"
+                data-scroll-target="#ceremonies"
+                >Церемонии</a
+              >
+            </li>
+            <li class="nav-list__item">
+              <a
+                class="nav-list__link"
+                href="#contacts"
+                data-scroll-target="#contacts"
+                >Контакты</a
+              >
+            </li>
+          </ul>
+        </nav>
+        <div class="header-actions">
+          <button
+            class="btn btn-ghost header-actions__cta"
+            type="button"
+            data-scroll-target="#signup"
+          >
+            Записаться
+          </button>
+          <button
+            class="theme-toggle"
+            type="button"
+            aria-label="Переключить тему"
+            aria-pressed="false"
+            data-theme-toggle
+          >
+            <span class="theme-toggle__indicator" aria-hidden="true"></span>
+            <span class="theme-toggle__label">Тема</span>
+          </button>
+          <button
+            class="menu-toggle"
+            type="button"
+            aria-expanded="false"
+            aria-controls="mobile-navigation"
+            data-menu-toggle
+          >
+            <span class="menu-toggle__box" aria-hidden="true">
+              <span class="menu-toggle__line"></span>
+              <span class="menu-toggle__line"></span>
+              <span class="menu-toggle__line"></span>
+            </span>
+            <span class="menu-toggle__label">Меню</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <div class="mobile-menu" id="mobile-navigation" data-mobile-menu hidden>
+      <div class="mobile-menu__backdrop" data-menu-backdrop></div>
+      <div
+        class="mobile-menu__panel"
+        role="dialog"
+        aria-modal="true"
+        aria-label="Навигация"
+        data-menu-panel
+      >
+        <nav class="mobile-menu__nav" aria-label="Мобильная навигация">
+          <ul class="mobile-menu__list">
+            <li class="mobile-menu__item">
+              <a
+                class="mobile-menu__link"
+                href="#hero"
+                data-scroll-target="#hero"
+                >Главная</a
+              >
+            </li>
+            <li class="mobile-menu__item">
+              <a
+                class="mobile-menu__link"
+                href="#about"
+                data-scroll-target="#about"
+                >О практике</a
+              >
+            </li>
+            <li class="mobile-menu__item">
+              <a
+                class="mobile-menu__link"
+                href="#programs"
+                data-scroll-target="#programs"
+                >Программы</a
+              >
+            </li>
+            <li class="mobile-menu__item">
+              <a
+                class="mobile-menu__link"
+                href="#ceremonies"
+                data-scroll-target="#ceremonies"
+                >Церемонии</a
+              >
+            </li>
+            <li class="mobile-menu__item">
+              <a
+                class="mobile-menu__link"
+                href="#contacts"
+                data-scroll-target="#contacts"
+                >Контакты</a
+              >
+            </li>
+          </ul>
+        </nav>
+        <div class="mobile-menu__actions">
+          <button
+            class="btn btn-filled"
+            type="button"
+            data-scroll-target="#signup"
+          >
+            Записаться
+          </button>
+          <button
+            class="btn btn-outline"
+            type="button"
+            data-scroll-target="#programs"
+          >
+            Посмотреть программы
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <main id="main-content">
+      <section class="hero" id="hero" aria-labelledby="hero-title">
+        <div class="hero__inner">
+          <p class="hero__eyebrow">Пространство живой практики</p>
+          <h1 class="hero__title" id="hero-title">
+            Практика мягкого движения и дыхания, где тело и внимание приходят в
+            гармонию.
+          </h1>
+          <p class="hero__subtitle">
+            Приглашаем на занятия, где возвращается спокойствие и живость тела.
+          </p>
+          <div class="hero__actions">
+            <button
+              class="btn btn-filled"
+              type="button"
+              data-scroll-target="#signup"
+            >
+              Записаться
+            </button>
+            <button
+              class="btn btn-outline"
+              type="button"
+              data-scroll-target="#about"
+            >
+              Узнать о практике
+            </button>
+            <button
+              class="btn btn-ghost"
+              type="button"
+              data-scroll-target="#ceremonies"
+            >
+              Церемонии и практики
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section class="pathways" aria-labelledby="pathways-title">
+        <div class="section-heading">
+          <h2 class="section-heading__title" id="pathways-title">
+            Три пути как карта развития
+          </h2>
+          <p class="section-heading__subtitle">
+            Каждое направление строится на регулярности, бережном темпе и
+            поддержке наставника.
+          </p>
+        </div>
+        <div class="pathways__grid">
+          <article class="path-card path-card--life">
+            <h3 class="path-card__title">Путь жизни</h3>
+            <p class="path-card__text">
+              Учимся бережно выстраивать привычки заботы о теле и дыхании,
+              чтобы оставаться устойчивыми в движении дня.
+            </p>
+            <button
+              class="btn btn-link"
+              type="button"
+              data-scroll-target="#program-detail-life"
+            >
+              Узнать программу
+            </button>
+          </article>
+          <article class="path-card path-card--energy">
+            <div class="path-card__visual" aria-hidden="true">
+              <span class="path-card__sphere path-card__sphere--one"></span>
+              <span class="path-card__sphere path-card__sphere--two"></span>
+              <span class="path-card__sphere path-card__sphere--three"></span>
+            </div>
+            <h3 class="path-card__title">Путь энергии</h3>
+            <p class="path-card__text">
+              Работаем с потоком — соединяем дыхание и движение, чтобы энергия
+              текла свободно и наполняла ясностью.
+            </p>
+            <button
+              class="btn btn-link"
+              type="button"
+              data-scroll-target="#program-detail-energy"
+            >
+              Узнать программу
+            </button>
+          </article>
+          <article class="path-card path-card--love">
+            <h3 class="path-card__title">Путь любви</h3>
+            <p class="path-card__text">
+              Раскрываем сердце, учимся теплу и вниманию, чтобы связь с собой и
+              другими стала естественной.
+            </p>
+            <button
+              class="btn btn-link"
+              type="button"
+              data-scroll-target="#signup"
+            >
+              Записаться на вводную практику
+            </button>
+          </article>
+        </div>
+      </section>
+
+            <section
+        class="practice-overview"
+        id="about-practice"
+        aria-labelledby="about-practice-title"
+      >
+        <div id="about" class="section-anchor" aria-hidden="true"></div>
+        <div class="practice-overview__shell" data-about-section>
+          <div class="practice-overview__intro">
+            <div class="practice-overview__lead">
+              <h2 class="practice-overview__title" id="about-practice-title">
+                О даосской практике простыми словами
+              </h2>
+              <p class="practice-overview__subtitle">
+                Мягкое движение, дыхание и внимание.
+              </p>
+              <p class="practice-overview__text">
+                Даосские практики возвращают телу естественный ритм и ясность ума. Мы работаем мягко и осознанно, соединяем дыхание, движение и спокойное внимание. Здесь не нужно превосходить себя. Важна регулярность, бережное отношение к телу и готовность слушать себя.
+              </p>
+            </div>
+            <div class="practice-overview__cta">
+              <button
+                class="btn btn-outline"
+                type="button"
+                data-about-toggle
+                aria-controls="about-details"
+                aria-expanded="false"
+              >
+                Подробнее
+              </button>
+              <button
+                class="btn btn-filled"
+                type="button"
+                data-scroll-target="#signup"
+              >
+                Записаться
+              </button>
+            </div>
+          </div>
+          <div
+            class="practice-overview__details"
+            id="about-details"
+            data-about-extra
+          >
+            <article class="practice-overview__block">
+              <figure class="practice-overview__media">
+                <img
+                  src="images/dao-practice-1.jpg"
+                  width="720"
+                  height="540"
+                  loading="lazy"
+                  decoding="async"
+                  alt="Настройка перед занятием. Спокойная работа с дыханием стоя."
+                />
+              </figure>
+              <div class="practice-overview__content">
+                <h3 class="practice-overview__heading">Что происходит на занятиях</h3>
+                <p>
+                  В начале мы настраиваемся на опору. Стоим и чувствуем стопы. Дыхание мягкое. Тело постепенно отпускает излишнее напряжение. Дальше идут простые волны руками и корпусом. Плечи и грудная клетка получают пространство. Движения медленные, без резких рывков. Возникает ощущение тепла, появляется связь с дыханием, внимание становится устойчивым и спокойным.
+                </p>
+              </div>
+            </article>
+
+            <article class="practice-overview__block practice-overview__block--reverse">
+              <figure class="practice-overview__media">
+                <img
+                  src="images/dao-pair.jpg"
+                  width="720"
+                  height="540"
+                  loading="lazy"
+                  decoding="async"
+                  alt="Педагог показывает мягкую амплитуду движения. Атмосфера внимания и спокойствия."
+                />
+              </figure>
+              <div class="practice-overview__content">
+                <h3 class="practice-overview__heading">Безопасность</h3>
+                <p>
+                  Здесь нет эзотерики, внушений и агрессивных техник. Никаких резких вмешательств. Мы двигаемся в понятной логике тела, слушаем ощущения и замечаем удобную амплитуду. Каждый идёт в своём темпе. Если становится слишком интенсивно, уменьшаем объём движения и возвращаемся к дыханию. Так появляется чувство контроля и доверия к собственному телу.
+                </p>
+              </div>
+            </article>
+
+            <article class="practice-overview__block">
+              <figure class="practice-overview__media">
+                <img
+                  src="images/dao-group.jpg"
+                  width="720"
+                  height="540"
+                  loading="lazy"
+                  decoding="async"
+                  alt="Небольшая группа выполняет мягкие волны. Участники улыбаются."
+                />
+              </figure>
+              <div class="practice-overview__content">
+                <h3 class="practice-overview__heading">Для кого это и чего ждать</h3>
+                <p>
+                  Практика подходит любому возрасту и уровню подготовки. Особенно тем, кто часто чувствует усталость, долго сидит за компьютером, плохо спит или хочет укрепить мышцы без перегрузки. Уже через несколько занятий обычно улучшается сон, становится легче дышать и ровнее держится осанка. Появляется ощущение внутренней опоры, реакции на стресс становятся более спокойными.
+                </p>
+              </div>
+            </article>
+
+            <div class="practice-overview__note">
+              <h3 class="practice-overview__heading">Ответы на сомнения</h3>
+              <p>
+                Это не религия. Это не лечение. Это не тренажёрный зал. Это набор понятных телесных действий, которые помогают вернуть ясность и устойчивость. Мы не оцениваем и не сравниваем. Мы создаём условия, где телу комфортно и безопасно.
+              </p>
+            </div>
+
+            <div class="practice-overview__invite">
+              <h3 class="practice-overview__heading">Приглашение</h3>
+              <p>
+                Если хотите попробовать, приходите на вводную встречу. Мы познакомимся с дыханием, найдём удобную амплитуду движения, поговорим о вашем запросе и соберём личный план.
+              </p>
+              <div class="practice-overview__invite-actions">
+                <button
+                  class="btn btn-filled"
+                  type="button"
+                  data-scroll-target="#signup"
+                >
+                  Записаться
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+
+    <section
+      class="dao-essence"
+      id="dao-essence"
+      aria-labelledby="dao-essence-title"
+    >
+        <div class="dao-section-fade" data-practices-wrapper>
+          <h2 class="section-heading__title" id="dao-essence-title">
+            Что такое даосские практики
+          </h2>
+          <p class="dao-essence__lead">
+            Даосские практики помогают вернуть телу естественный ритм и ясность
+            ума. Мы работаем мягко и осознанно, соединяя дыхание, движение и
+            спокойное внимание. Цель не рекорды, а ощущение устойчивости,
+            лёгкости и тепла внутри. Подходит любому уровню подготовки, всё
+            строится на простых шагах и бережном темпе.
+          </p>
+          <div class="dao-essence__list">
+            <article class="dao-essence__item dao-card-fade">
+              <div class="dao-essence__icon" aria-hidden="true">
+                <svg
+                  class="dao-icon"
+                  viewBox="0 0 64 64"
+                  role="img"
+                  focusable="false"
+                >
+                  <circle
+                    cx="32"
+                    cy="32"
+                    r="20"
+                    fill="none"
+                    stroke="var(--color-accent-secondary)"
+                    stroke-width="4"
+                  ></circle>
+                  <path
+                    d="M16 32c8-6 24-6 32 0"
+                    fill="none"
+                    stroke="var(--color-accent)"
+                    stroke-linecap="round"
+                    stroke-width="4"
+                  ></path>
+                </svg>
+              </div>
+              <h3 class="dao-essence__title">Дыхание</h3>
+              <p class="dao-essence__text">
+                Глубокий вдох наполняет тело теплом, выдох снимает избыточное
+                напряжение и освобождает внимание. Мы учимся дышать свободно,
+                чтобы грудная клетка и живот двигались естественно, без усилий.
+                Регулярная практика улучшает сон, снижает тревожность и даёт
+                чувство устойчивой опоры изнутри.
+              </p>
+            </article>
+            <article class="dao-essence__item dao-card-fade">
+              <div class="dao-essence__icon" aria-hidden="true">
+                <svg
+                  class="dao-icon"
+                  viewBox="0 0 64 64"
+                  role="img"
+                  focusable="false"
+                >
+                  <path
+                    d="M12 44c10-12 30-12 40 0"
+                    fill="none"
+                    stroke="var(--color-accent-secondary)"
+                    stroke-width="4"
+                    stroke-linecap="round"
+                  ></path>
+                  <path
+                    d="M20 20l12 16 12-16"
+                    fill="none"
+                    stroke="var(--color-accent)"
+                    stroke-width="4"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  ></path>
+                </svg>
+              </div>
+              <h3 class="dao-essence__title">Движение</h3>
+              <p class="dao-essence__text">
+                Мягкие волны корпуса и рук возвращают подвижность суставам и
+                пробуждают центр тела. Движение идёт в темпе дыхания, поэтому
+                мышцы включаются без рывков и перегрузки. Постепенно появляется
+                ощущение внутренней силы, которая держит осанку и помогает жить
+                в своём ровном ритме.
+              </p>
+            </article>
+            <article class="dao-essence__item dao-card-fade">
+              <div class="dao-essence__icon" aria-hidden="true">
+                <svg
+                  class="dao-icon"
+                  viewBox="0 0 64 64"
+                  role="img"
+                  focusable="false"
+                >
+                  <circle
+                    cx="32"
+                    cy="24"
+                    r="10"
+                    fill="none"
+                    stroke="var(--color-accent)"
+                    stroke-width="4"
+                  ></circle>
+                  <path
+                    d="M12 52c8-10 32-10 40 0"
+                    fill="none"
+                    stroke="var(--color-accent-secondary)"
+                    stroke-width="4"
+                    stroke-linecap="round"
+                  ></path>
+                </svg>
+              </div>
+              <h3 class="dao-essence__title">Созерцание</h3>
+              <p class="dao-essence__text">
+                Короткие практики внимания успокаивают внутренний диалог и
+                собирают взгляд на простых ощущениях. Мы учимся замечать опору,
+                тепло, лёгкое движение воздуха и позволяем уму стать тише. Это не
+                про отрешённость, а про ясность, которая помогает действовать
+                спокойно и бережно к себе.
+              </p>
+            </article>
+          </div>
+          <p class="dao-essence__note">
+        Занятия проходят в безопасной атмосфере, в удобной одежде, без
+        спешки. Всё можно делать в своём темпе и без специальной подготовки.
+      </p>
+    </div>
+  </section>
+
+      
+
+      
+
+  
+
+  
+
+    
+
+    
+
+      <section class="programs" id="programs" aria-labelledby="programs-title">
+        <div class="section-heading">
+          <h2 class="section-heading__title" id="programs-title">
+            Программы
+          </h2>
+          <p class="section-heading__subtitle">
+            Выберите формат, который поддержит ваш темп и задаст мягкое движение
+            вперёд.
+          </p>
+        </div>
+                        <div class="programs__grid">
+          <article class="program-card practice-fade">
+            <div class="program-card__inner">
+              <figure class="program-card__media">
+                <img src="images/dao-practice-1.jpg" width="720" height="540" loading="lazy" decoding="async" alt="Участницы программы «Пробуждение и тело» на мягкой практике" />
+              </figure>
+              <div class="program-card__content">
+                <h3 class="program-card__title">Пробуждение и тело</h3>
+                <p class="program-card__description">Мягкий маршрут для тела, дыхания и внимания с поддержкой наставника и домашними практиками.</p>
+                <div class="param-chips" role="list">
+                  <div class="param-chip" role="listitem">
+                    <span class="param-chip__icon" aria-hidden="true">
+                      <svg class="param-chip__svg" viewBox="0 0 24 24" focusable="false">
+                        <path d="M7 4h10l-4 4 4 4H7v8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+                      </svg>
+                    </span>
+                    <div class="param-chip__text">
+                      <span class="param-chip__label">Уровень</span>
+                      <span class="param-chip__value">Начальный</span>
+                    </div>
+                  </div>
+                  <div class="param-chip" role="listitem">
+                    <span class="param-chip__icon" aria-hidden="true">
+                      <svg class="param-chip__svg" viewBox="0 0 24 24" focusable="false">
+                        <circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.6" />
+                        <path d="M12 8v4l2.5 1.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+                      </svg>
+                    </span>
+                    <div class="param-chip__text">
+                      <span class="param-chip__label">Длительность</span>
+                      <span class="param-chip__value">6 недель</span>
+                    </div>
+                  </div>
+                  <div class="param-chip" role="listitem">
+                    <span class="param-chip__icon" aria-hidden="true">
+                      <svg class="param-chip__svg" viewBox="0 0 24 24" focusable="false">
+                        <circle cx="12" cy="8" r="3" fill="none" stroke="currentColor" stroke-width="1.6" />
+                        <path d="M5 19c0-3.2 3-5.5 7-5.5s7 2.3 7 5.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+                      </svg>
+                    </span>
+                    <div class="param-chip__text">
+                      <span class="param-chip__label">Формат</span>
+                      <span class="param-chip__value">Онлайн + живые встречи</span>
+                    </div>
+                  </div>
+                  <div class="param-chip" role="listitem">
+                    <span class="param-chip__icon" aria-hidden="true">
+                      <svg class="param-chip__svg" viewBox="0 0 24 24" focusable="false">
+                        <path d="M8 5h6a3 3 0 0 1 0 6H8m0 0h5m-5 4h5м-5 4V5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+                      </svg>
+                    </span>
+                    <div class="param-chip__text">
+                      <span class="param-chip__label">Цена</span>
+                      <span class="param-chip__value">18&#8239;000 ₽</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="program-card__actions">
+                  <button class="btn btn-outline" type="button" data-scroll-target="#program-detail-life">Подробнее</button>
+                  <button class="btn btn-filled" type="button" data-scroll-target="#signup">Записаться</button>
+                </div>
+              </div>
+            </div>
+          </article>
+          <article class="program-card practice-fade">
+            <div class="program-card__inner">
+              <figure class="program-card__media">
+                <img src="images/dao-practice-2.jpg" width="720" height="540" loading="lazy" decoding="async" alt="Практикующие на программе «Энергия дыхания» во время дыхательной сессии" />
+              </figure>
+              <div class="program-card__content">
+                <h3 class="program-card__title">Энергия дыхания</h3>
+                <p class="program-card__description">Средняя ступень дыхательных практик с живыми встречами и внимательным сопровождением.</p>
+                <div class="param-chips" role="list">
+                  <div class="param-chip" role="listitem">
+                    <span class="param-chip__icon" aria-hidden="true">
+                      <svg class="param-chip__svg" viewBox="0 0 24 24" focusable="false">
+                        <path d="M7 4h10л-4 4 4 4H7v8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+                      </svg>
+                    </span>
+                    <div class="param-chip__text">
+                      <span class="param-chip__label">Уровень</span>
+                      <span class="param-chip__value">Средний</span>
+                    </div>
+                  </div>
+                  <div class="param-chip" role="listitem">
+                    <span class="param-chip__icon" aria-hidden="true">
+                      <svg class="param-chip__svg" viewBox="0 0 24 24" focusable="false">
+                        <circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.6" />
+                        <path d="M12 8v4l2.5 1.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+                      </svg>
+                    </span>
+                    <div class="param-chip__text">
+                      <span class="param-chip__label">Длительность</span>
+                      <span class="param-chip__value">8 недель</span>
+                    </div>
+                  </div>
+                  <div class="param-chip" role="listitem">
+                    <span class="param-chip__icon" aria-hidden="true">
+                      <svg class="param-chip__svg" viewBox="0 0 24 24" focusable="false">
+                        <circle cx="12" cy="8" r="3" fill="none" stroke="currentColor" stroke-width="1.6" />
+                        <path d="M5 19c0-3.2 3-5.5 7-5.5s7 2.3 7 5.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+                      </svg>
+                    </span>
+                    <div class="param-chip__text">
+                      <span class="param-chip__label">Формат</span>
+                      <span class="param-chip__value">Лайв-практики + поддержка</span>
+                    </div>
+                  </div>
+                  <div class="param-chip" role="listitem">
+                    <span class="param-chip__icon" aria-hidden="true">
+                      <svg class="param-chip__svg" viewBox="0 0 24 24" focusable="false">
+                        <path d="M8 5h6a3 3 0 0 1 0 6H8m0 0h5м-5 4h5м-5 4V5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+                      </svg>
+                    </span>
+                    <div class="param-chip__text">
+                      <span class="param-chip__label">Цена</span>
+                      <span class="param-chip__value">28&#8239;000 ₽</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="program-card__actions">
+                  <button class="btn btn-outline" type="button" data-scroll-target="#program-detail-energy">Подробнее</button>
+                  <button class="btn btn-filled" type="button" data-scroll-target="#signup">Записаться</button>
+                </div>
+              </div>
+            </div>
+          </article>
+          <article class="program-card practice-fade">
+            <div class="program-card__inner">
+              <figure class="program-card__media">
+                <img src="images/dao-practice-3.jpg" width="720" height="540" loading="lazy" decoding="async" alt="Ритуальное пространство программы «Глубокие корни»" />
+              </figure>
+              <div class="program-card__content">
+                <h3 class="program-card__title">Глубокие корни</h3>
+                <p class="program-card__description">Продвинутое очное погружение с ритуалами, поддержкой и регулярными домашними практиками.</p>
+                <div class="param-chips" role="list">
+                  <div class="param-chip" role="listitem">
+                    <span class="param-chip__icon" aria-hidden="true">
+                      <svg class="param-chip__svg" viewBox="0 0 24 24" focusable="false">
+                        <path d="M7 4h10л-4 4 4 4H7в8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+                      </svg>
+                    </span>
+                    <div class="param-chip__text">
+                      <span class="param-chip__label">Уровень</span>
+                      <span class="param-chip__value">Продвинутый</span>
+                    </div>
+                  </div>
+                  <div class="param-chip" role="listitem">
+                    <span class="param-chip__icon" aria-hidden="true">
+                      <svg class="param-chip__svg" viewBox="0 0 24 24" focusable="false">
+                        <circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.6" />
+                        <path d="M12 8v4l2.5 1.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+                      </svg>
+                    </span>
+                    <div class="param-chip__text">
+                      <span class="param-chip__label">Длительность</span>
+                      <span class="param-chip__value">12 недель</span>
+                    </div>
+                  </div>
+                  <div class="param-chip" role="listitem">
+                    <span class="param-chip__icon" aria-hidden="true">
+                      <svg class="param-chip__svg" viewBox="0 0 24 24" focusable="false">
+                        <circle cx="12" cy="8" r="3" fill="none" stroke="currentColor" stroke-width="1.6" />
+                        <path d="M5 19c0-3.2 3-5.5 7-5.5s7 2.3 7 5.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+                      </svg>
+                    </span>
+                    <div class="param-chip__text">
+                      <span class="param-chip__label">Формат</span>
+                      <span class="param-chip__value">Очные + глубокие ритуалы</span>
+                    </div>
+                  </div>
+                  <div class="param-chip" role="listitem">
+                    <span class="param-chip__icon" aria-hidden="true">
+                      <svg class="param-chip__svg" viewBox="0 0 24 24" focusable="false">
+                        <path d="M8 5h6a3 3 0 0 1 0 6H8m0 0h5м-5 4h5м-5 4V5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+                      </svg>
+                    </span>
+                    <div class="param-chip__text">
+                      <span class="param-chip__label">Цена</span>
+                      <span class="param-chip__value">38&#8239;000 ₽</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="program-card__actions">
+                  <button class="btn btn-outline" type="button" data-scroll-target="#program-detail-depth">Подробнее</button>
+                  <button class="btn btn-filled" type="button" data-scroll-target="#signup">Записаться</button>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+
+<div class="program-descriptions">
+          <article
+            class="program-description"
+            id="program-detail-life"
+            aria-labelledby="program-detail-life-title"
+          >
+            <h3 class="program-description__title" id="program-detail-life-title">
+              Вступление в ритм
+            </h3>
+            <p class="program-description__text">
+              Курс для первого знакомства: основы дыхания, мягкие волны
+              позвоночника и созерцательные паузы, которые помогают встроить
+              практику без перегрузки.
+            </p>
+          </article>
+          <article
+            class="program-description"
+            id="program-detail-energy"
+            aria-labelledby="program-detail-energy-title"
+          >
+            <h3
+              class="program-description__title"
+              id="program-detail-energy-title"
+            >
+              Энергия центра
+            </h3>
+            <p class="program-description__text">
+              Стабилизируем корпус, работаем с дань-тянь и учимся проводить
+              энергию через движение и дыхание. Мини-группы и обратная связь
+              помогают закрепить навыки в повседневной жизни.
+            </p>
+          </article>
+          <article
+            class="program-description"
+            id="program-detail-depth"
+            aria-labelledby="program-detail-depth-title"
+          >
+            <h3
+              class="program-description__title"
+              id="program-detail-depth-title"
+            >
+              Глубинный поток
+            </h3>
+            <p class="program-description__text">
+              Продвинутая практика: работа с глубинными структурами, созерцательные
+              сессии в тишине и расширенные дыхательные связки для длительного пути
+              трансформации.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section class="ceremonies" id="ceremonies" aria-labelledby="ceremonies-title">
+        <div class="section-heading">
+          <h2 class="section-heading__title" id="ceremonies-title">
+            Церемонии и практики
+          </h2>
+          <p class="section-heading__subtitle">
+            Выберите пространство, которое поддержит именно ваш запрос.
+          </p>
+        </div>
+                <div class="ceremonies__pricing" aria-labelledby="ceremonies-pricing-title">
+          <h3 class="ceremonies__pricing-title" id="ceremonies-pricing-title">
+            Сводный прайс
+          </h3>
+          <div class="ceremonies__table-wrap">
+            <table class="ceremonies-table">
+              <caption class="ceremonies-table__caption">
+                Стоимость и продолжительность церемоний и практик
+              </caption>
+              <thead>
+                <tr>
+                  <th scope="col">Практика</th>
+                  <th scope="col">Формат</th>
+                  <th scope="col">Длительность</th>
+                  <th scope="col">Стоимость</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td data-label="Практика">Обрядовая баня</td>
+                  <td data-label="Формат">индивидуально</td>
+                  <td data-label="Длительность">2 часа</td>
+                  <td data-label="Стоимость">10500 ₽</td>
+                </tr>
+                <tr>
+                  <td data-label="Практика">Церемония рапе</td>
+                  <td data-label="Формат">групповое</td>
+                  <td data-label="Длительность">1 час 30 минут</td>
+                  <td data-label="Стоимость">3500 ₽</td>
+                </tr>
+                <tr>
+                  <td data-label="Практика">Церемония рапе</td>
+                  <td data-label="Формат">индивидуальное</td>
+                  <td data-label="Длительность">2 часа</td>
+                  <td data-label="Стоимость">5500 ₽</td>
+                </tr>
+                <tr>
+                  <td data-label="Практика">Шаманское дыхание</td>
+                  <td data-label="Формат">групповое</td>
+                  <td data-label="Длительность">1 час 20 минут</td>
+                  <td data-label="Стоимость">3200 ₽</td>
+                </tr>
+                <tr>
+                  <td data-label="Практика">Шаманское дыхание</td>
+                  <td data-label="Формат">индивидуальное</td>
+                  <td data-label="Длительность">1 час 40 минут</td>
+                  <td data-label="Стоимость">4200 ₽</td>
+                </tr>
+                <tr>
+                  <td data-label="Практика">Управление сексуальной энергией</td>
+                  <td data-label="Формат">индивидуально</td>
+                  <td data-label="Длительность">1 час 30 минут</td>
+                  <td data-label="Стоимость">5500 ₽</td>
+                </tr>
+                <tr>
+                  <td data-label="Практика">Познавание себя</td>
+                  <td data-label="Формат">индивидуально</td>
+                  <td data-label="Длительность">1 час</td>
+                  <td data-label="Стоимость">3500 ₽</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="mentor" id="teacher" aria-labelledby="mentor-title">
+        <div class="section-heading">
+          <h2 class="section-heading__title" id="mentor-title">О преподавателе</h2>
+        </div>
+        <div class="mentor__layout">
+          <div class="mentor__badge" aria-hidden="true">
+            <span class="mentor__initials">АЛ</span>
+            <span class="mentor__name">Арина Ли</span>
+          </div>
+          <div class="mentor__content">
+            <p>
+              Арина Ли двенадцать лет исследует даосскую традицию и сочетает
+              работу с телом, дыханием и вниманием. Её подход — мягкая дисциплина,
+              где забота о себе и глубина идут вместе.
+            </p>
+            <p>
+              Она создаёт безопасное пространство для людей с любым опытом,
+              помогает отслеживать прогресс и обучает слушать сигналы тела, чтобы
+              изменения становились устойчивыми.
+            </p>
+            <a
+              class="btn btn-outline mentor__cta"
+              href="https://example.com"
+              target="_blank"
+              rel="noopener"
+            >
+              Написать в мессенджер
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section class="schedule" id="schedule" aria-labelledby="schedule-title">
+        <div class="section-heading">
+          <h2 class="section-heading__title" id="schedule-title">Расписание</h2>
+          <p class="section-heading__subtitle">
+            Выберите удобный день — поможем встроить практику в ваш график.
+          </p>
+        </div>
+        <div class="schedule__grid">
+          <a
+            class="schedule-card"
+            href="#signup"
+            data-scroll-target="#signup"
+          >
+            <span class="schedule-card__day">Понедельник</span>
+            <span class="schedule-card__time">08:00 — 09:15</span>
+            <span class="schedule-card__type">Утренняя волна</span>
+          </a>
+          <a
+            class="schedule-card"
+            href="#signup"
+            data-scroll-target="#signup"
+          >
+            <span class="schedule-card__day">Среда</span>
+            <span class="schedule-card__time">19:00 — 20:30</span>
+            <span class="schedule-card__type">Поток центра</span>
+          </a>
+          <a
+            class="schedule-card"
+            href="#signup"
+            data-scroll-target="#signup"
+          >
+            <span class="schedule-card__day">Суббота</span>
+            <span class="schedule-card__time">11:00 — 13:00</span>
+            <span class="schedule-card__type">Глубинная встреча</span>
+          </a>
+        </div>
+        <div class="schedule__actions">
+          <button
+            class="btn btn-outline"
+            type="button"
+            data-scroll-target="#schedule-details"
+          >
+            Смотреть полное расписание
+          </button>
+          <button
+            class="btn btn-filled"
+            type="button"
+            data-scroll-target="#signup"
+          >
+            Записаться на ближайшее занятие
+          </button>
+        </div>
+        <div class="schedule__details" id="schedule-details">
+          <p>
+            Полное расписание включает индивидуальные сессии и тематические
+            лаборатории. Уточните детали у администратора — подберём формат под
+            ваш темп.
+          </p>
+        </div>
+      </section>
+
+      <section class="contacts" id="contacts" aria-labelledby="contacts-title">
+        <div class="section-heading">
+          <h2 class="section-heading__title" id="contacts-title">Контакты</h2>
+          <p class="section-heading__subtitle">
+            Наша студия расположена в центре города, рядом со сквером и тихими
+            улочками для прогулок после практики.
+          </p>
+        </div>
+        <div class="contacts__grid">
+          <div class="contacts__block">
+            <h3 class="contacts__title">Адрес</h3>
+            <p class="contacts__text">
+              Москва, Малый Кисельный переулок, дом 8, пространство «Лотос».
+            </p>
+            <p class="contacts__text">
+              До нас легко дойти пешком от метро в течение семи минут, по дороге есть
+              кофейни и зелёные дворики.
+            </p>
+          </div>
+          <div class="contacts__block">
+            <h3 class="contacts__title">Связаться</h3>
+            <ul class="contacts__list">
+              <li>
+                <a class="contacts__link" href="tel:+79990001122">+7 999 000 11 22</a>
+              </li>
+              <li>
+                <a class="contacts__link" href="mailto:dao@academy.ru"
+                  >dao@academy.ru</a
+                >
+              </li>
+            </ul>
+            <div class="contacts__buttons">
+              <a
+                class="btn btn-outline"
+                href="https://t.me/daoacademy"
+                target="_blank"
+                rel="noopener"
+                >Telegram</a
+              >
+              <a
+                class="btn btn-outline"
+                href="https://wa.me/79990001122"
+                target="_blank"
+                rel="noopener"
+                >WhatsApp</a
+              >
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="signup" id="signup" aria-labelledby="signup-title">
+        <div class="section-heading">
+          <h2 class="section-heading__title" id="signup-title">
+            Форма записи
+          </h2>
+          <p class="section-heading__subtitle">
+            Оставьте контакты — мы свяжемся в течение дня и подберём практику под
+            ваши задачи.
+          </p>
+        </div>
+        <form class="signup-form" data-signup-form novalidate>
+          <div class="form-feedback" role="status" aria-live="polite"></div>
+          <div class="form-field">
+            <label class="form-label" for="signup-name">Имя</label>
+            <input
+              class="form-input"
+              id="signup-name"
+              name="name"
+              type="text"
+              autocomplete="name"
+              required
+            />
+            <span class="form-error" id="signup-name-error" role="alert"></span>
+          </div>
+          <div class="form-field">
+            <label class="form-label" for="signup-phone">Телефон</label>
+            <input
+              class="form-input"
+              id="signup-phone"
+              name="phone"
+              type="tel"
+              inputmode="tel"
+              pattern="[+0-9\s]{6,20}"
+              autocomplete="tel"
+              required
+            />
+            <span class="form-error" id="signup-phone-error" role="alert"></span>
+          </div>
+          <div class="form-field">
+            <label class="form-label" for="signup-track">Тип практики</label>
+            <select
+              class="form-input"
+              id="signup-track"
+              name="track"
+              required
+            >
+              <option value="">Выберите направление</option>
+              <option value="life">Путь жизни</option>
+              <option value="energy">Путь энергии</option>
+              <option value="love">Путь любви</option>
+            </select>
+            <span class="form-error" id="signup-track-error" role="alert"></span>
+          </div>
+          <div class="form-field">
+            <label class="form-label" for="signup-message">Комментарий</label>
+            <textarea
+              class="form-input form-textarea"
+              id="signup-message"
+              name="message"
+              rows="4"
+            ></textarea>
+            <span
+              class="form-error"
+              id="signup-message-error"
+              role="alert"
+            ></span>
+          </div>
+          <div class="form-actions">
+            <button class="btn btn-filled" type="submit">Отправить</button>
+          </div>
+        </form>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="site-footer__inner">
+        <p class="site-footer__text">
+          © 2025 Академия Дао. Бережная практика для жизни в потоке.
+        </p>
+      </div>
+    </footer>
+
+    <script src="app.js" defer></script>
+    <!-- END OF FILE -->
+  </body>
+</html>
+
+
+
+
+

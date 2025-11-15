@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <meta
+      name="description"
+      content="Управление сексуальной энергией — практика Академии Дао для осознанной работы с жизненной силой через дыхание и внимание."
+    />
+    <title>Управление сексуальной энергией — Академия Дао</title>
+    <script>
+      (function () {
+        var storageKey = 'dao-theme-preference';
+        var root = document.documentElement;
+        var preferredTheme = 'light';
+        try {
+          var storedTheme = localStorage.getItem(storageKey);
+          if (storedTheme === 'light' || storedTheme === 'dark') {
+            preferredTheme = storedTheme;
+          } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+            preferredTheme = 'dark';
+          }
+        } catch (error) {
+          if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+            preferredTheme = 'dark';
+          }
+        }
+        root.setAttribute('data-theme', preferredTheme);
+      })();
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3CradialGradient id='g' cx='32' cy='32' r='30' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0.1' stop-color='%23D7B36B'/%3E%3Cstop offset='0.7' stop-color='%236EA58B'/%3E%3Cstop offset='1' stop-color='%23181A1B'/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle cx='32' cy='32' r='30' fill='url(%23g)'/%3E%3Cpath d='M32 14a12 12 0 1 0 12 12 10 10 0 1 1-10 10 14 14 0 0 0-14 14' fill='none' stroke='%23EEE8DF' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body class="practice-page" data-page="sexual-energy" data-fade-on-load>
+    <a class="skip-link" href="#main-content">Перейти к содержимому</a>
+    <header class="site-header" data-header>
+      <div class="header-inner">
+        <div class="brand">
+          <a class="brand__link" href="#hero" data-scroll-target="#hero"
+            >Академия Дао</a
+          >
+        </div>
+        <nav class="primary-nav" aria-label="Основная навигация">
+          <ul class="nav-list">
+            <li class="nav-list__item">
+              <a
+                class="nav-list__link"
+                href="index.html"
+                data-fade-target="index.html"
+                >Главная</a
+              >
+            </li>
+            <li class="nav-list__item">
+              <a
+                class="nav-list__link"
+                href="#practice-details"
+                data-scroll-target="#practice-details"
+                >О практике</a
+              >
+            </li>
+            <li class="nav-list__item">
+              <a
+                class="nav-list__link"
+                href="index.html#programs"
+                data-fade-target="index.html#programs"
+                >Программы</a
+              >
+            </li>
+            <li class="nav-list__item">
+              <a
+                class="nav-list__link"
+                href="index.html#contacts"
+                data-fade-target="index.html#contacts"
+                >Контакты</a
+              >
+            </li>
+          </ul>
+        </nav>
+        <div class="header-actions">
+          <button
+            class="btn btn-ghost header-actions__cta"
+            type="button"
+            data-fade-target="index.html#signup"
+          >
+            Записаться
+          </button>
+          <button
+            class="theme-toggle"
+            type="button"
+            aria-label="Переключить тему"
+            aria-pressed="false"
+            data-theme-toggle
+          >
+            <span class="theme-toggle__indicator" aria-hidden="true"></span>
+            <span class="theme-toggle__label">Тема</span>
+          </button>
+          <button
+            class="menu-toggle"
+            type="button"
+            aria-expanded="false"
+            aria-controls="mobile-navigation"
+            data-menu-toggle
+          >
+            <span class="menu-toggle__box" aria-hidden="true">
+              <span class="menu-toggle__line"></span>
+              <span class="menu-toggle__line"></span>
+              <span class="menu-toggle__line"></span>
+            </span>
+            <span class="menu-toggle__label">Меню</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <div class="mobile-menu" id="mobile-navigation" data-mobile-menu hidden>
+      <div class="mobile-menu__backdrop" data-menu-backdrop></div>
+      <div
+        class="mobile-menu__panel"
+        role="dialog"
+        aria-modal="true"
+        aria-label="Навигация"
+        data-menu-panel
+      >
+        <nav class="mobile-menu__nav" aria-label="Мобильная навигация">
+          <ul class="mobile-menu__list">
+            <li class="mobile-menu__item">
+              <a
+                class="mobile-menu__link"
+                href="index.html"
+                data-fade-target="index.html"
+                >Главная</a
+              >
+            </li>
+            <li class="mobile-menu__item">
+              <a
+                class="mobile-menu__link"
+                href="#practice-details"
+                data-scroll-target="#practice-details"
+                >О практике</a
+              >
+            </li>
+            <li class="mobile-menu__item">
+              <a
+                class="mobile-menu__link"
+                href="index.html#programs"
+                data-fade-target="index.html#programs"
+                >Программы</a
+              >
+            </li>
+            <li class="mobile-menu__item">
+              <a
+                class="mobile-menu__link"
+                href="index.html#contacts"
+                data-fade-target="index.html#contacts"
+                >Контакты</a
+              >
+            </li>
+          </ul>
+        </nav>
+        <div class="mobile-menu__actions">
+          <button
+            class="btn btn-filled"
+            type="button"
+            data-fade-target="index.html#signup"
+          >
+            Записаться
+          </button>
+          <button
+            class="btn btn-outline"
+            type="button"
+            data-fade-target="index.html#programs"
+          >
+            Посмотреть программы
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <main id="main-content">
+      <section class="hero" id="hero" aria-labelledby="practice-hero-title">
+        <div class="hero__inner">
+          <h1 class="hero__title" id="practice-hero-title">
+            Управление сексуальной энергией
+          </h1>
+          <p class="hero__subtitle">
+            Осознанное дыхание и внимание, которые помогают направлять жизненную
+            силу в созидательное русло.
+          </p>
+          <div class="hero__actions">
+            <button
+              class="btn btn-outline"
+              type="button"
+              data-fade-target="index.html#sexual-energy"
+            >
+              Вернуться на главную
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section
+        class="dao-practices-extended"
+        id="practice-details"
+        aria-labelledby="practice-details-title"
+      >
+        <div class="dao-practices-extended__header">
+          <h2 class="dao-practices-extended__title" id="practice-details-title">
+            Дыхание, присутствие и энергия
+          </h2>
+          <p class="dao-practices-extended__subtitle">
+            Длительность — один час тридцать минут. Стоимость — пять тысяч пятьсот
+            рублей. Формат — индивидуально.
+          </p>
+        </div>
+        <div class="dao-practices-extended__list">
+          <article class="dao-practices-extended__item reveal" data-reveal>
+            <h3 class="dao-practices-extended__item-title">
+              Контакт с жизненной силой
+            </h3>
+            <p>
+              Практика начинается с настройки на тело и дыхание. Мы учимся
+              ощущать базовые зоны силы — стопы, таз, живот — и работать с ними
+              мягко, без напряжения. Сексуальная энергия воспринимается не как
+              импульс, а как ресурс, который можно направлять осознанно.
+            </p>
+            <p>
+              Проводник помогает выстроить безопасное пространство, где можно
+              исследовать ощущения и учиться управлять вниманием. Это не про
+              технику, а про чуткость, присутствие и уважение к себе.
+            </p>
+          </article>
+          <article class="dao-practices-extended__item reveal" data-reveal>
+            <h3 class="dao-practices-extended__item-title">
+              Дыхание и проводимость
+            </h3>
+            <p>
+              Через дыхательные волны мы открываем каналы в теле, укрепляем центр
+              и учимся распределять энергию по всему телу. Практика включает
+              удержание внимания, мягкие движения, звуковые вибрации и работу с
+              намерением.
+            </p>
+            <p>
+              Важная часть встречи — умение оставаться в контакте с эмоциями и
+              ощущениями. Энергия становится опорой, а не хаотичным импульсом.
+            </p>
+          </article>
+          <article class="dao-practices-extended__item reveal" data-reveal>
+            <h3 class="dao-practices-extended__item-title">
+              Интеграция в повседневность
+            </h3>
+            <p>
+              Мы завершаем практику в тишине и обсуждаем, как поддерживать контакт
+              с телом в течение дня. Проводник предлагает простые ритуалы, которые
+              помогают сохранять ясность и ощущение внутреннего тепла в любой
+              ситуации.
+            </p>
+            <p>
+              Регулярная практика делает дыхание глубже, повышает уровень энергии
+              и помогает выстраивать отношения с собой и другими из состояния
+              уважения и мягкой силы.
+            </p>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="site-footer__inner">
+        <p class="site-footer__text">
+          © 2025 Академия Дао. Бережная практика для жизни в потоке.
+        </p>
+      </div>
+    </footer>
+
+    <script src="app.js" defer></script>
+    <!-- END OF FILE -->
+  </body>
+</html>

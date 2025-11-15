@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <meta
+      name="description"
+      content="Подробно о даосских практиках — Академия Дао делится подходом к мягкому движению, дыханию и вниманию."
+    />
+    <title>Подробно о даосских практиках — Академия Дао</title>
+    <script>
+      (function () {
+        var storageKey = 'dao-theme-preference';
+        var root = document.documentElement;
+        var preferredTheme = 'light';
+        try {
+          var storedTheme = localStorage.getItem(storageKey);
+          if (storedTheme === 'light' || storedTheme === 'dark') {
+            preferredTheme = storedTheme;
+          } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+            preferredTheme = 'dark';
+          }
+        } catch (error) {
+          if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+            preferredTheme = 'dark';
+          }
+        }
+        root.setAttribute('data-theme', preferredTheme);
+      })();
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3CradialGradient id='g' cx='32' cy='32' r='30' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0.1' stop-color='%23D7B36B'/%3E%3Cstop offset='0.7' stop-color='%236EA58B'/%3E%3Cstop offset='1' stop-color='%23181A1B'/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle cx='32' cy='32' r='30' fill='url(%23g)'/%3E%3Cpath d='M32 14a12 12 0 1 0 12 12 10 10 0 1 1-10 10 14 14 0 0 0-14 14' fill='none' stroke='%23EEE8DF' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body class="practice-page" data-page="practice" data-fade-on-load>
+    <a class="skip-link" href="#main-content">Перейти к содержимому</a>
+    <header class="site-header" data-header>
+      <div class="header-inner">
+        <div class="brand">
+          <a class="brand__link" href="#hero" data-scroll-target="#hero"
+            >Академия Дао</a
+          >
+        </div>
+        <nav class="primary-nav" aria-label="Основная навигация">
+          <ul class="nav-list">
+            <li class="nav-list__item">
+              <a
+                class="nav-list__link"
+                href="index.html"
+                data-fade-target="index.html"
+                >Главная</a
+              >
+            </li>
+            <li class="nav-list__item">
+              <a
+                class="nav-list__link"
+                href="#practice-details"
+                data-scroll-target="#practice-details"
+                >О практике</a
+              >
+            </li>
+            <li class="nav-list__item">
+              <a
+                class="nav-list__link"
+                href="index.html#programs"
+                data-fade-target="index.html#programs"
+                >Программы</a
+              >
+            </li>
+            <li class="nav-list__item">
+              <a
+                class="nav-list__link"
+                href="index.html#contacts"
+                data-fade-target="index.html#contacts"
+                >Контакты</a
+              >
+            </li>
+          </ul>
+        </nav>
+        <div class="header-actions">
+          <button
+            class="btn btn-ghost header-actions__cta"
+            type="button"
+            data-fade-target="index.html#signup"
+          >
+            Записаться
+          </button>
+          <button
+            class="theme-toggle"
+            type="button"
+            aria-label="Переключить тему"
+            aria-pressed="false"
+            data-theme-toggle
+          >
+            <span class="theme-toggle__indicator" aria-hidden="true"></span>
+            <span class="theme-toggle__label">Тема</span>
+          </button>
+          <button
+            class="menu-toggle"
+            type="button"
+            aria-expanded="false"
+            aria-controls="mobile-navigation"
+            data-menu-toggle
+          >
+            <span class="menu-toggle__box" aria-hidden="true">
+              <span class="menu-toggle__line"></span>
+              <span class="menu-toggle__line"></span>
+              <span class="menu-toggle__line"></span>
+            </span>
+            <span class="menu-toggle__label">Меню</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <div class="mobile-menu" id="mobile-navigation" data-mobile-menu hidden>
+      <div class="mobile-menu__backdrop" data-menu-backdrop></div>
+      <div
+        class="mobile-menu__panel"
+        role="dialog"
+        aria-modal="true"
+        aria-label="Навигация"
+        data-menu-panel
+      >
+        <nav class="mobile-menu__nav" aria-label="Мобильная навигация">
+          <ul class="mobile-menu__list">
+            <li class="mobile-menu__item">
+              <a
+                class="mobile-menu__link"
+                href="index.html"
+                data-fade-target="index.html"
+                >Главная</a
+              >
+            </li>
+            <li class="mobile-menu__item">
+              <a
+                class="mobile-menu__link"
+                href="#practice-details"
+                data-scroll-target="#practice-details"
+                >О практике</a
+              >
+            </li>
+            <li class="mobile-menu__item">
+              <a
+                class="mobile-menu__link"
+                href="index.html#programs"
+                data-fade-target="index.html#programs"
+                >Программы</a
+              >
+            </li>
+            <li class="mobile-menu__item">
+              <a
+                class="mobile-menu__link"
+                href="index.html#contacts"
+                data-fade-target="index.html#contacts"
+                >Контакты</a
+              >
+            </li>
+          </ul>
+        </nav>
+        <div class="mobile-menu__actions">
+          <button
+            class="btn btn-filled"
+            type="button"
+            data-fade-target="index.html#signup"
+          >
+            Записаться
+          </button>
+          <button
+            class="btn btn-outline"
+            type="button"
+            data-fade-target="index.html#programs"
+          >
+            Посмотреть программы
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <main id="main-content">
+      <section class="hero" id="hero" aria-labelledby="practice-hero-title">
+        <div class="hero__inner">
+          <h1 class="hero__title" id="practice-hero-title">
+            Подробно о даосских практиках
+          </h1>
+          <p class="hero__subtitle">
+            Мягкий путь к балансу тела, дыхания и внимания через осознанное
+            движение.
+          </p>
+        </div>
+      </section>
+
+      <section
+        class="dao-practices-extended"
+        id="practice-details"
+        aria-labelledby="practice-details-title"
+      >
+        <div class="dao-practices-extended__header">
+          <h2 class="dao-practices-extended__title" id="practice-details-title">
+            Даосская традиция через опыт движения
+          </h2>
+          <p class="dao-practices-extended__subtitle">
+            Собрали ключевые вопросы и ответы, чтобы вы увидели практику
+            целиком.
+          </p>
+        </div>
+        <div class="dao-practices-extended__grid">
+          <article class="dao-practices-extended__item reveal" data-reveal>
+            <h3 class="dao-practices-extended__item-title">
+              Что такое даосские практики
+            </h3>
+            <p>
+              Многие, впервые услышав о даосских практиках, думают, что это
+              нечто мистическое или сложное. На самом деле всё гораздо проще и
+              естественнее. Даосские практики — это система мягких телесных и
+              дыхательных упражнений, пришедшая из древнего Китая. Они
+              направлены не на «особые состояния», а на возвращение к
+              нормальному, здоровому, естественному состоянию тела и ума.
+            </p>
+            <p>
+              Основная идея в том, что тело и сознание неразделимы. Когда мы
+              двигаемся с вниманием, дыхание становится свободным, напряжение
+              уходит, а внутренние процессы — дыхание, пищеварение, сон —
+              постепенно приходят в равновесие. В отличие от спортивных
+              тренировок, здесь нет цели «сделать лучше» или «быть гибче». Цель
+              — восстановить поток. Поток дыхания, крови, энергии, жизни.
+            </p>
+            <p>
+              Эта практика не требует особой физической подготовки. Она подходит
+              людям любого возраста. Всё, что нужно, — немного терпения,
+              внимательность и готовность слушать своё тело.
+            </p>
+          </article>
+          <article class="dao-practices-extended__item reveal" data-reveal>
+            <h3 class="dao-practices-extended__item-title">
+              Что происходит на занятиях
+            </h3>
+            <p>
+              На занятиях создаётся безопасное, спокойное пространство. Мы
+              начинаем с короткой настройки: стоим, закрываем глаза, чувствуем
+              опору под ногами. Через несколько минут тело само начинает
+              расслабляться. Потом переходим к дыханию — глубокому,
+              естественному, не форсированному. Затем идут плавные движения:
+              круги руками, мягкие наклоны, небольшие повороты. Всё выполняется
+              в медленном темпе, в тишине или под звуки природы.
+            </p>
+            <p>
+              Иногда кажется, что движения слишком простые, почти незаметные. Но
+              именно в этой простоте и есть сила. Постепенно человек начинает
+              чувствовать себя изнутри — как работает дыхание, где тело держит
+              напряжение, где нужна мягкость. В какой-то момент тело само
+              «вспоминает» своё естественное состояние — лёгкость, гибкость,
+              устойчивость.
+            </p>
+            <p>
+              Многие участники после занятий отмечают, что сон становится глубже,
+              тревожность снижается, появляется энергия, исчезают головные боли и
+              зажимы в спине. Это не магия — просто тело, получив возможность
+              дышать свободно, само начинает восстанавливаться.
+            </p>
+          </article>
+          <article class="dao-practices-extended__item reveal" data-reveal>
+            <h3 class="dao-practices-extended__item-title">
+              Безопасность и философия
+            </h3>
+            <p>
+              Даосская практика не связана с религией, культом или внушением. Это
+              не гипноз, не шаманизм и не эзотерика. Это естественная телесная
+              медитация, которая помогает человеку почувствовать себя живым. В
+              основе — наблюдение, дыхание и мягкое движение.
+            </p>
+            <p>
+              Мы не используем агрессивные приёмы, не требуем верить в «энергии»
+              или «чудеса». Всё строится на простом и понятном процессе: дыхание,
+              внимание, движение, ощущение. Практика учит доверять телу — не через
+              усилие, а через понимание.
+            </p>
+            <p>
+              Здесь никто не оценивает и не сравнивает. Каждый идёт своим
+              темпом, ведь у каждого свой ритм жизни и восстановления. Даже если
+              человек просто стоит и дышит — это уже практика.
+            </p>
+          </article>
+          <article class="dao-practices-extended__item reveal" data-reveal>
+            <h3 class="dao-practices-extended__item-title">
+              Для кого это нужно
+            </h3>
+            <p>
+              Эти занятия особенно полезны людям, которые:
+            </p>
+            <ul class="dao-practices-extended__list">
+              <li>часто испытывают стресс и усталость;</li>
+              <li>плохо спят или живут в постоянном напряжении;</li>
+              <li>проводят много времени за компьютером;</li>
+              <li>хотят мягко укрепить мышцы и восстановить дыхание;</li>
+              <li>ищут не спорт, а внутреннюю устойчивость.</li>
+            </ul>
+            <p>
+              Даосские практики помогают не только телу, но и эмоциональной сфере.
+              После нескольких занятий появляется чувство, будто изнутри
+              «расправились крылья»: легче дышать, яснее думать, проще реагировать
+              на жизнь.
+            </p>
+          </article>
+          <article class="dao-practices-extended__item reveal" data-reveal>
+            <h3 class="dao-practices-extended__item-title">Зачем приходить</h3>
+            <p>
+              Каждое занятие — это время для себя. Без телефонов, без внешнего
+              шума. Это момент, когда можно просто быть, ничего не доказывая и не
+              требуя от себя идеала.
+            </p>
+            <p>
+              Со временем практика становится не просто физическим действием, а
+              способом жить. Человек учится замечать, как он дышит, как двигается,
+              как реагирует на людей и события. Начинает видеть связи между телом и
+              эмоциями. И тогда многое перестаёт быть случайным — всё становится
+              осознанным.
+            </p>
+          </article>
+          <article class="dao-practices-extended__item reveal" data-reveal>
+            <h3 class="dao-practices-extended__item-title">Слова преподавателя</h3>
+            <blockquote class="dao-practices-extended__quote">
+              «Когда человек начинает чувствовать своё дыхание, он перестаёт быть
+              чужим самому себе. Даосские практики не делают нас кем-то другим. Они
+              просто возвращают нас к тому, кто мы есть.»
+            </blockquote>
+            <p class="dao-practices-extended__quote-author">
+              — Ксения, преподаватель Академии Дао
+            </p>
+          </article>
+        </div>
+        <div class="dao-practices-extended__footer">
+          <div class="about-brief__actions">
+            <button
+              class="btn btn-outline"
+              type="button"
+              data-fade-target="index.html#about"
+            >
+              Вернуться на главную
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="site-footer__inner">
+        <p class="site-footer__text">
+          © 2025 Академия Дао. Бережная практика для жизни в потоке.
+        </p>
+      </div>
+    </footer>
+
+    <script src="app.js" defer></script>
+    <!-- END OF FILE -->
+  </body>
+</html>

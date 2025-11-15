@@ -1,0 +1,32 @@
+
+/* === Moments block forest background === */
+#moments, .moments-section, section.moments {
+  position: relative;
+  background-image: url("./images/moments_bamboo.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  /* keeps cards readable */
+  isolation: isolate;
+}
+
+#moments::before, .moments-section::before, section.moments::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(1200px 600px at 50% 20%, rgba(255,255,255,0.35) 0%, rgba(255,255,255,0.15) 40%, rgba(0,0,0,0.20) 100%);
+  opacity: 0.9;
+  z-index: -1;
+}
+
+#moments > *, .moments-section > *, section.moments > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Optional: add gentle parallax on desktop */
+@media (min-width: 1024px) {
+  #moments, .moments-section, section.moments {
+    background-attachment: fixed;
+  }
+}

@@ -1,0 +1,764 @@
+﻿<!DOCTYPE html>
+
+<html class="no-js" lang="ru">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="Живое пространство Ксении — тёплые практики, церемонии и сопровождение, где можно мягко возвращаться к себе." name="description"/>
+<meta content="light dark" name="color-scheme"/>
+<title>Живое пространство Ксении</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&amp;display=swap&amp;subset=cyrillic" rel="stylesheet"/>
+<link href="style.css" rel="stylesheet"/>
+<link rel="stylesheet" href="moments_patch.css">
+<link href="theme.css" rel="stylesheet"/>
+<link rel="preload" href="images/hero_bg_forest_day.jpg" as="image"/>
+<link rel="preload" href="images/hero_bg_night.png" as="image"/>
+<link rel="preload" href="images/program_bg_day.jpg" as="image"/>
+<link rel="preload" href="images/pricing_bg_day.png" as="image"/>
+<link rel="preload" href="images/retreats_bg_day.jpg" as="image"/>
+<link rel="preload" href="images/contacts_bg_day.png" as="image"/>
+<script defer src="script.js"></script>
+<style>
+html.intro-active body > *:not(#intro-overlay) {
+  opacity: 0;
+  transform: scale(0.985);
+  transition: opacity 1.6s ease, transform 2.4s ease;
+}
+
+html.intro-done body > *:not(#intro-overlay) {
+  opacity: 1;
+  transform: scale(1);
+}
+</style>
+<style>
+#ambient-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+}
+#night-bg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 1;
+  filter: brightness(1.15) saturate(1.25);
+  display: none;
+}
+html.theme-night #night-bg { display: block; }
+html.theme-day #night-bg { display: none; }
+</style></head>
+<body><div id="intro-overlay" aria-hidden="true"></div><div aria-hidden="true" id="ambient-bg"><video autoplay="True" id="night-bg" loop="True" muted="True" playsinline="True"><source src="images/koster_night.mp4" type="video/mp4"/></video></div>
+<header class="masthead" data-observe="">
+<div class="container masthead__inner reveal-onload">
+<a class="brand" data-scroll-link="" href="#hero">Живое пространство</a>
+<nav aria-label="Основная навигация" class="primary-nav">
+<button aria-controls="primary-nav" aria-expanded="false" class="nav-toggle" data-nav-toggle="" type="button">
+<span aria-hidden="true" class="nav-toggle__bars">
+<span></span>
+<span></span>
+<span></span>
+</span>
+<span class="nav-toggle__label">Меню</span>
+</button>
+<ul class="nav-list" id="primary-nav">
+<li><a data-scroll-link="" href="#hero">Главная</a></li>
+<li><a data-scroll-link="" href="#moments">Практики</a></li>
+<li><a data-scroll-link="" href="#ceremonies">Церемонии</a></li>
+<li><a data-scroll-link="" href="#about">О Ксении</a></li>
+<li><a data-scroll-link="" href="#program">Программа</a></li>
+<li><a data-scroll-link="" href="#contacts">Контакты</a></li>
+<li><a data-scroll-link="" href="#pricing">Прайс</a></li></ul>
+</nav>
+<button aria-label="Переключить тему" aria-pressed="false" class="theme-toggle" data-theme-toggle="" data_theme_toggle="" type="button">
+<span class="icon sun" aria-hidden="true">
+<svg viewBox="0 0 64 64" width="40" height="40">
+<circle cx="32" cy="32" r="14" fill="url(#sunCore)"/>
+<g fill="url(#sunCore)">
+<rect x="31" y="6" width="2" height="10" rx="1"/>
+<rect x="31" y="48" width="2" height="10" rx="1"/>
+<rect x="6" y="31" width="10" height="2" rx="1"/>
+<rect x="48" y="31" width="10" height="2" rx="1"/>
+<rect x="14" y="14" width="2" height="10" transform="rotate(-45 15 19)" rx="1"/>
+<rect x="48" y="14" width="2" height="10" transform="rotate(45 49 19)" rx="1"/>
+<rect x="14" y="48" width="2" height="10" transform="rotate(45 15 53)" rx="1"/>
+<rect x="48" y="48" width="2" height="10" transform="rotate(-45 49 53)" rx="1"/>
+</g>
+<defs>
+<radialGradient id="sunCore" cx="50%" cy="45%" r="60%">
+<stop offset="0%" stop-color="#fff7d1"/>
+<stop offset="45%" stop-color="#ffd56e"/>
+<stop offset="80%" stop-color="#f4b63e"/>
+<stop offset="100%" stop-color="#de982b"/>
+</radialGradient>
+</defs>
+</svg>
+</span>
+<span class="icon moon" aria-hidden="true">
+<svg viewBox="0 0 64 64" width="40" height="40">
+<path d="M44 32c0 12-9 22-20 22 6-4 10-11 10-19s-4-15-10-19c11 0 20 10 20 22z" fill="url(#moonGrad)"/>
+<defs>
+<radialGradient id="moonGrad" cx="45%" cy="40%" r="60%">
+<stop offset="0%" stop-color="#fff3e1"/>
+<stop offset="55%" stop-color="#d8c3a6"/>
+<stop offset="85%" stop-color="#b59b7d"/>
+<stop offset="100%" stop-color="#9a7f63"/>
+</radialGradient>
+</defs>
+</svg>
+</span>
+</button>
+</div>
+</header>
+<main id="main-content">
+<section aria-labelledby="hero-title" class="section hero section_veil" data-observe="" id="hero">
+<div class="bg_wrap" aria-hidden="true">
+  <img class="bg_img bg_day active" src="images/hero_bg_forest_day.jpg" alt="">
+  <img class="bg_img bg_night" src="images/hero_bg_night.png" alt="" data-name="hero_bg_night.png">
+</div>
+<div class="hero-overlay"></div>
+<div class="container hero__layout"><figure class="hero__figure reveal-onload"><img alt="Ксения с волком" src="images/hero_woman_wolf.png"/></figure>
+<div class="hero__content reveal-onload">
+<p class="eyebrow">Живое пространство Ксении</p>
+<h1 class="hero__title hero-title" id="hero-title">Возвращение к себе через телесные практики</h1>
+<p class="hero__lead">Церемонии, дыхание и движение собирают внимание в теле, чтобы мягко проживать эмоции и находить внутреннюю опору.</p>
+<div class="hero__actions">
+<a class="button button--primary" data-scroll-link="" href="#contacts">Записаться</a>
+<a class="button button--ghost" data-scroll-link="" href="#ceremonies">Узнать подробнее</a>
+</div>
+</div>
+</div>
+</section>
+<section aria-labelledby="moments-title" class="section section--soft section_veil" data-observe="" id="moments">
+<div class="bg_wrap" aria-hidden="true">
+  <img class="bg_img bg_day active" src="images/moments_forest_bg.jpg" alt="">
+  <img class="bg_img bg_night" data-src="images/moments_bg_night.png" alt="" data-name="moments_bg_night.png">
+</div>
+<div class="container">
+<div class="section-header">
+<h2 class="section-title" id="moments-title">Живые моменты практик</h2>
+<p class="section-description">Каждая встреча строится из бережных движений, тёплого внимания и честного диалога с телом. Ни одна практика не повторяет другую — мы идём за дыханием и тем, что действительно отзывается.</p>
+</div>
+<div class="card-collection card-collection--three moments-grid">
+<article class="card card--moment moment-card" data-observe="" data-expanded="false">
+<div class="card__inner">
+<div class="card__media" data-media-frame="">
+<img alt="Телесная практика на коврике с мягким светом" data-managed-image="" decoding="async" loading="lazy" src="images/practice_flow_1.jpg"/>
+</div>
+<div class="card__body">
+<h3 class="card__title">Дыхание в потоке</h3>
+<div class="card__text">
+<p>Когда внимание становится тише, тело отзывается. Дыхание опускается глубже. Напряжение мягко распускается. Движение идет само. Внутри появляется спокойное доверие своим шагам.</p>
+</div>
+<div class="card-details" id="details-breath">
+<div class="card-details-inner">
+<p>Мы замечаем, как темп разговоров с телом выравнивается. В плечах и пояснице становится просторнее, взгляд мягче. Дыхание не тянем и не исправляем, а слушаем, как оно само находит глубину и ширину. Там, где раньше была спешка, появляется ясность, и шаг становится уверенным, без усилия.</p>
+<p>В этом состоянии легче слышать границы и потребности. Тело сообщает, что ему действительно нужно, и мы отвечаем бережно. Возникает чувство тепла внутри, на которое можно спокойно опереться.</p>
+</div>
+</div>
+</div>
+<div class="card__actions">
+<button class="btn btn-primary js-more" type="button" aria-expanded="false" aria-controls="details-breath">Подробнее</button>
+</div>
+</div>
+</article>
+<article class="card card--moment moment-card" data-observe="" data-expanded="false">
+<div class="card__inner">
+<div class="card__media" data-media-frame="">
+<img alt="Руки ведущей поддерживают участницу практики" data-managed-image="" decoding="async" loading="lazy" src="images/practice_flow_2.jpg"/>
+</div>
+<div class="card__body">
+<h3 class="card__title">Тепло поддержки</h3>
+<div class="card__text">
+<p>Когда рядом есть другой человек, становится легче слышать себя. Через бережный контакт возвращается ощущение опоры. Возникает пространство быть настоящим и проживать чувства безопасно и ясно.</p>
+</div>
+<div class="card-details" id="details-support">
+<div class="card-details-inner">
+<p>Мы учимся доверять простому присутствию. Рука на плече говорит больше, чем любые слова. Теплый взгляд поддерживает и позволяет оставаться собой.</p>
+<p>Внутри становится безопасно признавать чувство и проживать его до конца. Дыхание мягко расширяется, и грудная клетка будто вспоминает, что может двигаться свободно.</p>
+<p>Тепло поддерживает голос, интонации становятся глубже, появляется пространство для честности с собой и другими.</p>
+</div>
+</div>
+</div>
+<div class="card__actions">
+<button class="btn btn-primary js-more" type="button" aria-expanded="false" aria-controls="details-support">Подробнее</button>
+</div>
+</div>
+</article>
+<article class="card card--moment moment-card" data-observe="" data-expanded="false">
+<div class="card__inner">
+<div class="card__media" data-media-frame="">
+<img alt="Ведущая направляет практику в кругу участников" data-managed-image="" decoding="async" loading="lazy" src="images/practice_lead_1.jpg"/>
+</div>
+<div class="card__body">
+<h3 class="card__title">Ведущее состояние</h3>
+<div class="card__text">
+<p>Мы двигаемся медленно и внимательно. Внутри собирается ясность. Дыхание становится ровным. Ты ощущаешь устойчивость в теле и мягкую собранность. Движение становится естественным и живым.</p>
+</div>
+<div class="card-details" id="details-leading">
+<div class="card-details-inner">
+<p>Ты ощущаешь, как стопы глубже соприкасаются с поверхностью, а позвоночник вытягивается без усилий. Шаг становится тише, взгляд свободнее, и каждая пауза наполняется смыслом.</p>
+<p>Движение перестает быть задачей и превращается в ориентир. Состояние ведет, тело откликается. Там, где раньше было напряжение, теперь появляется простор для легкости.</p>
+<p>В моменте рождается простая опора. На нее можно опереться и идти дальше, оставаясь в контакте с собой и тем, что происходит вокруг.</p>
+</div>
+</div>
+</div>
+<div class="card__actions">
+<button class="btn btn-primary js-more" type="button" aria-expanded="false" aria-controls="details-leading">Подробнее</button>
+</div>
+</div>
+</article>
+<article class="card card--moment moment-card" data-observe="" data-expanded="false">
+<div class="card__inner">
+<div class="card__media" data-media-frame="">
+<img alt="Дети практикуют мягкий комплекс цигун" data-managed-image="" decoding="async" loading="lazy" src="images/qigong_kids.jpg"/>
+</div>
+<div class="card__body">
+<h3 class="card__title">Цигун для детей</h3>
+<div class="card__text">
+<p>Через игру и мягкие формы ребенок учится чувствовать тело и опору изнутри. Появляется естественная уверенность и спокойная сила. Практика проходит в теплом ритме и подходит каждому ребенку.</p>
+</div>
+<div class="card-details" id="details-kids">
+<div class="card-details-inner">
+<p>Мы тренируем внимание в движении. Ребенок исследует силу и гибкость без напряжения, учится замечать, как дыхание поддерживает каждое движение.</p>
+<p>Появляется уверенность и спокойная сила, которые не требуют доказательств. Важнее чувствовать свои границы и понимать, что опора всегда рядом.</p>
+<p>Занятие проходит в теплом ритме. Для каждого находится понятный ориентир, чтобы радоваться движению, дружить с телом и возвращаться к себе.</p>
+</div>
+</div>
+</div>
+<div class="card__actions">
+<button class="btn btn-primary js-more" type="button" aria-expanded="false" aria-controls="details-kids">Подробнее</button>
+</div>
+</div>
+</article>
+</div>
+</div>
+</section>
+<section aria-labelledby="ceremonies-title" class="section section--soft section_veil" data-observe="" id="ceremonies">
+<div class="bg_wrap" aria-hidden="true">
+  <img class="bg_img bg_day active" src="images/ceremonies_bg_day.png" alt="">
+  <img class="bg_img bg_night" data-src="images/ceremonies_bg_night.png" alt="" data-name="ceremonies_bg_night.png">
+</div>
+<div class="container">
+<div class="section-header">
+<h2 class="section-title" id="ceremonies-title">Церемонии и практики</h2>
+<p class="section-description">Каждый формат выбирается под запрос и проходит так, чтобы тело оставалось в безопасности, а переживания успевали встроиться в жизнь.</p>
+</div>
+<div class="card-collection card-collection--two">
+<article class="card card--expandable" data-observe="">
+<figure class="card__visual" data-media-frame="">
+<img alt="Церемония рапе в камерном пространстве" data-managed-image="" decoding="async" loading="lazy" src="images/rape_space_presence.jpg"/>
+<span aria-hidden="true" class="media-fallback" data-placeholder="">Фото появится позже</span>
+</figure>
+<div class="card__content">
+<h3 class="card__title">Рапе — присутствие и пространство</h3>
+<p class="card__excerpt">Мягко собираем внимание, успокаиваем шум ума и возвращаем чувствительность в тело.</p>
+<div class="card__details" data-expandable="" id="ceremony-rape">
+<p>Церемония проходит в тишине и ясных границах. Мы подготавливаем дыхание, настраиваем намерение и остаёмся рядом столько, сколько нужно, чтобы встретить любые эмоции и закрепить ощущение опоры.</p>
+</div>
+<button aria-controls="ceremony-rape" aria-expanded="false" class="card__toggle" data-expand-trigger="" type="button">
+<span data-toggle-label="">Подробнее</span>
+</button>
+</div>
+</article>
+<article class="card card--expandable" data-observe="">
+<figure class="card__visual" data-media-frame="">
+<img alt="Шаманское дыхание в теплом зале" data-managed-image="" decoding="async" loading="lazy" src="images/breath_work_presence.jpg"/>
+<span aria-hidden="true" class="media-fallback" data-placeholder="">Фото появится позже</span>
+</figure>
+<div class="card__content">
+<h3 class="card__title">Шаманское дыхание</h3>
+<p class="card__excerpt">Ритмичное дыхание вводит в расширенное состояние, где тело выводит наружу то, что долго хранило внутри.</p>
+<div class="card__details" data-expandable="" id="ceremony-breath">
+<p>Мы двигаемся волнами, поддерживая контакт с телом и голосом. После активной фазы закрепляем опыт через заземление, воду и заботу, чтобы бережно вернуть ресурсы.</p>
+</div>
+<button aria-controls="ceremony-breath" aria-expanded="false" class="card__toggle" data-expand-trigger="" type="button">
+<span data-toggle-label="">Подробнее</span>
+</button>
+</div>
+</article>
+<article class="card card--expandable" data-observe="">
+<figure class="card__visual" data-media-frame="">
+<img alt="Церемония камбо в окружении свечей" data-managed-image="" decoding="async" loading="lazy" src="images/kambo_presence_inner_alignment.jpg"/>
+<span aria-hidden="true" class="media-fallback" data-placeholder="">Фото появится позже</span>
+</figure>
+<div class="card__content">
+<h3 class="card__title">Камбо — внутренняя ясность</h3>
+<p class="card__excerpt">Помогает телу отпустить тяжесть, усилить иммунитет и вспомнить чувство устойчивости.</p>
+<div class="card__details" data-expandable="" id="ceremony-kambo">
+<p>Перед встречей мы подробно обсуждаем намерение и противопоказания. Во время церемонии поддерживаем тело, наблюдаем дыхание и даём пространство для отдыха. Интеграция продолжается до полного восстановления.</p>
+</div>
+<button aria-controls="ceremony-kambo" aria-expanded="false" class="card__toggle" data-expand-trigger="" type="button">
+<span data-toggle-label="">Подробнее</span>
+</button>
+</div>
+</article>
+<article class="card card--expandable" data-observe="">
+<figure class="card__visual" data-media-frame="">
+<img alt="Практика управления сексуальной энергией" data-managed-image="" decoding="async" loading="lazy" src="images/energia_tela_soft.jpg"/>
+<span aria-hidden="true" class="media-fallback" data-placeholder="">Фото появится позже</span>
+</figure>
+<div class="card__content">
+<h3 class="card__title">Управление сексуальной энергией</h3>
+<p class="card__excerpt">Через движение и дыхание возвращаем телу способность мягко направлять энергию и чувствовать её осознанно.</p>
+<div class="card__details" data-expandable="" id="ceremony-energy">
+<p>Мы исследуем границы, встречаем блоки и напряжения, развиваем доверие к себе. Практика бережно поддерживает, когда хочется вернуть тепло и свободу в интимную сферу.</p>
+</div>
+<button aria-controls="ceremony-energy" aria-expanded="false" class="card__toggle" data-expand-trigger="" type="button">
+<span data-toggle-label="">Подробнее</span>
+</button>
+</div>
+</article>
+</div>
+</div>
+</section>
+<section aria-labelledby="about-title" class="section section--highlight about-section section--soft" data-observe="" id="about">
+<div class="bg_wrap" aria-hidden="true">
+  <img class="bg_img bg_day active" src="images/about_bg_forest_day.jpg" alt="">
+  <img class="bg_img bg_night" data-src="images/about_bg_forest_night.jpg" alt="" data-name="about_bg_forest_night.jpg">
+</div>
+<div class="container about__layout">
+<figure class="about__visual" data-media-frame="">
+<img alt="Портрет Ксении в мягком свете" data-managed-image="" decoding="async" loading="lazy" src="images/ksenia_portrait_main.jpg"/>
+<span aria-hidden="true" class="media-fallback" data-placeholder="">Фото появится позже</span>
+</figure>
+<div class="about__content">
+<h2 class="section-title" id="about-title">О Ксении</h2>
+<div class="about__copy">
+<p>Ксения работает с телесными практиками больше восьми лет. Ее путь начался не из любопытства. Когда то ей самой пришлось столкнуться с внутренним напряжением и потерей опоры.</p>
+<p>Она искала способ вернуться к себе и поняла что ключ всегда внутри. Работа стала живой дорогой через тело, движение и прикосновение. Она видела как рождается мягкость когда человек перестает бороться с собой. Видела как дыхание становится глубоким и как глаза начинают светиться от тишины внутри.</p>
+<p>Ксения не обучает сверху. Она рядом. Она создает тепло и безопасность чтобы человек мог раскрыться без страха. Здесь нет давления и обязательных результатов. Есть бережное присутствие и внимание к каждому движению души. Люди говорят что рядом с ней становится легче дышать словно возвращаешься домой где можно просто быть собой.</p>
+</div>
+<a class="button button--primary" data-scroll-link="" href="#contacts">Связаться</a>
+</div>
+</div>
+</section>
+<section aria-labelledby="program-title" class="section section_veil" data-observe="" id="program">
+<div class="bg_wrap" aria-hidden="true">
+  <img class="bg_img bg_day active" src="images/program_bg_day.jpg" alt="">
+  <img class="bg_img bg_night" data-src="images/program_bg_night.png" alt="" data-name="program_bg_night.png">
+</div>
+<div class="section-header">
+<h2 class="section-title" id="program-title">Программа</h2>
+<p class="section-description">Четыре последовательных этапа помогают бережно пройти путь от первого соприкосновения до устойчивой опоры.</p>
+</div>
+<div class="container">
+<div class="program-grid">
+<article class="program-card">
+<div class="cardImage">
+<img src="images/program-quiet-meadow.png" alt="Тихое приближение к себе" loading="lazy">
+</div>
+<div class="card-body">
+<h3 class="card-title">Тихое приближение к себе</h3>
+<p class="card-text">Когда внимание становится тише, тело откликается. Внутри появляется ясность и мягкое дыхание. Ты начинаешь слышать себя естественно и спокойно.</p>
+<button class="btn" type="button">Подробнее</button>
+</div>
+</article>
+<article class="program-card">
+<div class="cardImage">
+<img src="images/program-soft-river.png" alt="Размягчение внутреннего напряжения" loading="lazy">
+</div>
+<div class="card-body">
+<h3 class="card-title">Размягчение внутреннего напряжения</h3>
+<p class="card-text">Зажимы постепенно отпускают, дыхание освобождается. Мысли становятся яснее, движение мягче. Внутри собирается тёплая и уверенная опора.</p>
+<button class="btn" type="button">Подробнее</button>
+</div>
+</article>
+<article class="program-card">
+<div class="cardImage">
+<img src="images/program-attention-walk.png" alt="Поток внимания и движения" loading="lazy">
+</div>
+<div class="card-body">
+<h3 class="card-title">Поток внимания и движения</h3>
+<p class="card-text">Дыхание и движение звучат вместе. Внимание ведёт шаг мягко и ровно. Тело становится устойчивым, движение естественным и живым.</p>
+<button class="btn" type="button">Подробнее</button>
+</div>
+</article>
+<article class="program-card">
+<div class="cardImage">
+<img src="images/program-stability-sunrise.png" alt="Устойчивость в сердце и теле" loading="lazy">
+</div>
+<div class="card-body">
+<h3 class="card-title">Устойчивость в сердце и теле</h3>
+<p class="card-text">Тело вспоминает свою опору. Возвращается присутствие и простая ясность. Ты входишь в свой спокойный и стабильный внутренний ритм.</p>
+<button class="btn" type="button">Подробнее</button>
+</div>
+</article>
+</div>
+</div>
+</section>
+<section id="retreats" class="retreats section-retreats">
+  <div class="retreats__inner">
+    <h2 class="section-title">Ритриты</h2>
+
+    <div class="retreats-grid">
+      <article class="retreat-card">
+        <div class="retreat-card__media">
+          <img src="images/krasnaya-polyana-morning.jpg" alt="Красная Поляна. Тёплое утро в горах" loading="lazy" decoding="async">
+        </div>
+
+        <div class="retreat-card__body">
+          <h3 class="retreat-card__title">Пробуждение и соцветение</h3>
+          <p class="retreat-card__teaser">
+            Красная Поляна. Май или ноябрь. Тело вспоминает тепло внутри. Движение становится внимательным. Возвращается внутренняя опора и ясность. Ты встаёшь в свой собственный спокойный ритм.
+          </p>
+          <div class="retreat-card__details" id="retreat-krasnaya" data-retreat-block="retreat-krasnaya">
+            <p>
+              Несколько дней среди гор. Мягкое движение, бережное дыхание, прогулки по тропам. Внимание становится ровнее, появляется простая ясность. Возвращается доверие к собственным шагам.
+            </p>
+          </div>
+        </div>
+
+        <div class="retreat-card__footer">
+          <button class="retreat-toggle" type="button" data-retreat-toggle data-target="retreat-krasnaya" aria-controls="retreat-krasnaya" aria-expanded="false">Подробнее</button>
+          <div class="retreat-card__price">
+            <span class="price-amount">48 800 &#8381;</span>
+            <span class="price-note">вкусные завтраки в горах включены</span>
+          </div>
+          <a class="retreat-card__cta" href="#contacts">Я чувствую отклик</a>
+        </div>
+      </article>
+
+      <article class="retreat-card">
+        <div class="retreat-card__media">
+          <img src="images/arkhyz-sunrise-mountains.jpg" alt="Архыз. Высокие горы и рассветный воздух" loading="lazy" decoding="async">
+        </div>
+
+        <div class="retreat-card__body">
+          <h3 class="retreat-card__title">Архыз</h3>
+          <p class="retreat-card__teaser">
+            Сентябрь. Открытый воздух и высокие склоны. Высота даёт телу пространство. Внимание становится свободнее. Появляется собранность и спокойная сила. Ты удерживаешь присутствие и движешься мягко и естественно.
+          </p>
+          <div class="retreat-card__details" id="retreat-arkhyz" data-retreat-block="retreat-arkhyz">
+            <p>
+              Семь дней в сентябре. Проживание и питание, походы, баня. Движение становится мягче. Возвращается внутренняя опора.
+            </p>
+          </div>
+        </div>
+
+        <div class="retreat-card__footer">
+          <button class="retreat-toggle" type="button" data-retreat-toggle data-target="retreat-arkhyz" aria-controls="retreat-arkhyz" aria-expanded="false">Подробнее</button>
+          <div class="retreat-card__price">
+            <span class="price-amount">78 000 &#8381;</span>
+            <span class="price-note">проживание и питание, походы, баня</span>
+          </div>
+          <a class="retreat-card__cta" href="#contacts">Я чувствую отклик</a>
+        </div>
+      </article>
+
+      <article class="retreat-card">
+        <div class="retreat-card__media">
+          <img src="images/taganay-stone-morning.jpg" alt="Таганай. Каменные гряды и утренний лес" loading="lazy" decoding="async">
+        </div>
+
+        <div class="retreat-card__body">
+          <h3 class="retreat-card__title">Таганай</h3>
+          <p class="retreat-card__teaser">
+            Три дня среди горных склонов. Простор вокруг напоминает о внутренней опоре. Дыхание становится тише и точнее. Появляется уверенность и ясная опора на свой шаг.
+          </p>
+          <div class="retreat-card__details" id="retreat-taganay" data-retreat-block="retreat-taganay">
+            <p>
+              За три дня ты возвращаешься к своему ритму. Смотришь вдаль спокойнее, дыхание выравнивается, шаг становится увереннее. Проживание и питание включены.
+            </p>
+          </div>
+        </div>
+
+        <div class="retreat-card__footer">
+          <button class="retreat-toggle" type="button" data-retreat-toggle data-target="retreat-taganay" aria-controls="retreat-taganay" aria-expanded="false">Подробнее</button>
+          <div class="retreat-card__price">
+            <span class="price-amount">29 900 &#8381;</span>
+            <span class="price-note">проживание и питание включены</span>
+          </div>
+          <a class="retreat-card__cta" href="#contacts">Я чувствую отклик</a>
+        </div>
+      </article>
+
+      <article class="retreat-card">
+        <div class="retreat-card__media">
+          <img src="images/olkhon-clear-water.jpg" alt="Ольхон. Берег и прозрачная вода" loading="lazy" decoding="async">
+        </div>
+
+        <div class="retreat-card__body">
+          <h3 class="retreat-card__title">Перерождение на Байкале</h3>
+          <p class="retreat-card__teaser">
+            Пять дней рядом с прозрачной водой. Тело отпускает напряжение, внимание собирается в сердце. Появляется ощущение обновления изнутри. Каждый шаг даётся легко и ясно.
+          </p>
+          <div class="retreat-card__details" id="retreat-baikal" data-retreat-block="retreat-baikal">
+            <p>
+              Маршруты по берегу и свет воды. Жильё, питание и мягкие практики включены. Ты идёшь спокойнее и дышишь свободнее.
+            </p>
+          </div>
+        </div>
+
+        <div class="retreat-card__footer">
+          <button class="retreat-toggle" type="button" data-retreat-toggle data-target="retreat-baikal" aria-controls="retreat-baikal" aria-expanded="false">Подробнее</button>
+          <div class="retreat-card__price">
+            <span class="price-amount">85 200 &#8381;</span>
+            <span class="price-note">жильё, питание, практики</span>
+          </div>
+          <a class="retreat-card__cta" href="#contacts">Я чувствую отклик</a>
+        </div>
+      </article>
+
+      <article class="retreat-card">
+        <div class="retreat-card__media">
+          <img src="images/india-beach-bungalow.jpg" alt="Индия. Бунгало у океана" loading="lazy" decoding="async">
+        </div>
+
+        <div class="retreat-card__body">
+          <h3 class="retreat-card__title">Индия</h3>
+          <p class="retreat-card__teaser">
+            Февраль. Тепло и простор. Дыхание становится глубже и спокойнее. Появляется ясное чувство присутствия. Ты опираешься на себя мягко и уверенно.
+          </p>
+          <div class="retreat-card__details" id="retreat-india" data-retreat-block="retreat-india">
+            <p>
+              Живём в бунгало у океана. Волны дышат рядом весь день и ночь, тело постепенно расслабляется. Ежедневные мягкие практики и прогулки. Авиабилеты и виза оплачиваются отдельно.
+            </p>
+          </div>
+        </div>
+
+        <div class="retreat-card__footer">
+          <button class="retreat-toggle" type="button" data-retreat-toggle data-target="retreat-india" aria-controls="retreat-india" aria-expanded="false">Подробнее</button>
+          <div class="retreat-card__price">
+            <span class="price-amount">87 000 &#8381; плюс 890 $</span>
+            <span class="price-note">предоплата в рублях, доплата на месте, бунгало у океана</span>
+          </div>
+          <a class="retreat-card__cta" href="#contacts">Я чувствую отклик</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  var toggles = document.querySelectorAll('[data-retreat-toggle]');
+
+  toggles.forEach(function (toggle) {
+    toggle.addEventListener('click', function () {
+      var target = toggle.getAttribute('data-target');
+      if (!target) { return; }
+
+      var details = document.querySelector('[data-retreat-block="' + target + '"]');
+      if (!details) { return; }
+
+      var isOpen = details.classList.toggle('open');
+      toggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+      toggle.textContent = isOpen ? 'Свернуть' : 'Подробнее';
+    });
+  });
+});
+</script>
+<section aria-labelledby="pricing-title" class="section" data-observe="" id="pricing">
+<div class="bg_wrap" aria-hidden="true">
+  <img class="bg_img bg_day active" src="images/pricing_bg_day.png" alt="">
+  <img class="bg_img bg_night" data-src="images/price_bg_night.png" alt="" data-name="price_bg_night.png">
+</div>
+<div class="container">
+<div class="section-header">
+<h2 class="section-title" id="pricing-title">Сводный прайс</h2>
+<p class="section-description">Выберите формат и смотрите цены только по нему. Слева групповые, справа индивидуальные.</p>
+</div>
+<div class="price-switch" data-price-switch="">
+<span class="price-switch__label">Групповые</span>
+<button aria-label="Переключить формат" aria-pressed="false" class="price-switch__track" data-price-toggle="" type="button">
+<span aria-hidden="true" class="price-switch__thumb"></span>
+</button>
+<span class="price-switch__label">Индивидуальные</span>
+</div>
+<p class="price-hint">Сдвиньте ползунок чтобы увидеть цены выбранного формата</p>
+<div class="price-tables" data-mode="group" data-price-tables="">
+<table aria-label="Групповые форматы" class="price-table is-active is-active" data-table="group" role="table">
+<thead>
+<tr>
+<th>Практика</th>
+<th>Формат</th>
+<th>Длительность</th>
+<th>Стоимость</th>
+</tr>
+</thead>
+<tbody><tr><td>Обрядовая баня</td><td>групповая</td><td>120 минут</td><td>5 000 &#8381;</td></tr><tr><td>Церемония рапе</td><td>групповая</td><td>90 минут</td><td>2 500 &#8381;</td></tr><tr><td>Шаманское дыхание</td><td>групповая</td><td>90 минут</td><td>2 500 &#8381;</td></tr><tr><td>Камбо</td><td>групповая</td><td>180 минут</td><td>7 500 &#8381;</td></tr><tr><td>Управление сексуальной энергией</td><td>групповая</td><td>60 минут</td><td>3 500 &#8381;</td></tr><tr><td>Познание себя</td><td>групповая</td><td>60 минут</td><td>3 500 &#8381;</td></tr></tbody>
+</table>
+<table aria-label="Индивидуальные форматы" class="price-table" data-table="indiv" role="table">
+<thead>
+<tr>
+<th>Практика</th>
+<th>Формат</th>
+<th>Длительность</th>
+<th>Стоимость</th>
+</tr>
+</thead>
+<tbody><tr><td>Обрядовая баня</td><td>индивидуальная</td><td>120 минут</td><td>10 500 &#8381;</td></tr><tr><td>Церемония рапе</td><td>индивидуальная</td><td>90 минут</td><td>4 200 &#8381;</td></tr><tr><td>Шаманское дыхание</td><td>индивидуальная</td><td>90 минут</td><td>4 200 &#8381;</td></tr><tr><td>Камбо</td><td>индивидуальная</td><td>180 минут</td><td>13 500 &#8381;</td></tr><tr><td>Управление сексуальной энергией</td><td>индивидуальная</td><td>60 минут</td><td>5 500 &#8381;</td></tr><tr><td>Познание себя</td><td>индивидуальная</td><td>60 минут</td><td>5 500 &#8381;</td></tr></tbody>
+</table>
+</div>
+</div>
+</section>
+<section aria-labelledby="contacts-title" class="section section--soft contacts-section" data-observe="" id="contacts">
+<div class="bg_wrap" aria-hidden="true">
+  <img class="bg_img bg_day active" src="images/contacts_bg_day.png" alt="">
+  <img class="bg_img bg_night" data-src="images/contacts_bg_night.png" alt="" data-name="contacts_bg_night.png">
+</div>
+<div class="container contacts__layout">
+<div class="contacts__primary">
+<h2 class="section-title" id="contacts-title">Контакты</h2>
+<p class="contacts__address">Парковый Premium, улица Ласковая, дом 25, второй этаж, офис 7.</p>
+<ul class="contacts__list">
+<li><a class="contacts__link" href="mailto:bugrova.k@bk.ru">bugrova.k@bk.ru</a></li>
+<li class="contacts__phone">
+<a class="contacts__link" href="tel:+79193393399">+7 919 339-33-99</a>
+<button class="button button--ghost contacts__copy" data-copy-btn="" data-copy-value="+79193393399" type="button">
+<span data-copy-label="">Копировать</span>
+</button>
+</li>
+</ul>
+<div class="contacts__buttons">
+<a class="button button--ghost" href="https://yandex.ru/maps/?ll=61.236329,55.183708&amp;pt=61.236329,55.183708,pm2rdm" rel="noopener" target="_blank">Открыть в Яндекс Картах</a>
+<a class="button button--ghost" href="https://www.google.com/maps?q=55.183708,61.236329" rel="noopener" target="_blank">Открыть в Google Картах</a>
+</div>
+<div class="contacts__messengers">
+<a class="contacts__icon-link" href="https://t.me/Shivani_moon" rel="noopener" target="_blank">
+<span aria-hidden="true">
+<svg focusable="false" viewbox="0 0 24 24">
+<path d="M2.3 11.8 20.5 4.2c1.1-.4 2.1.7 1.6 1.8l-3.6 15a1.1 1.1 0 0 1-1.7.6l-5-3.6-2.4 2.4a1 1 0 0 1-1.7-.6l.4-5.2-6.3-2c-1.3-.4-1.2-2.2.1-2.8z" fill="currentColor"></path>
+</svg>
+</span>
+<span>Telegram</span>
+</a>
+<a class="contacts__icon-link" href="https://api.whatsapp.com/send?phone=79193393399" rel="noopener" target="_blank">
+<span aria-hidden="true">
+<svg focusable="false" viewbox="0 0 24 24">
+<path d="M12 2a9.9 9.9 0 0 0-8.5 15.2L2 22l4.9-1.2A9.9 9.9 0 1 0 12 2zm5.5 13.9c-.2.6-1 1.2-1.6 1.2-.3 0-.8-.1-1.8-.6-1-.5-2.1-1.2-3.1-2.2-1-.9-1.9-2.5-2.2-3-.2-.5-.2-.8-.1-1 .2-.4.6-.6 1-.6h.4c.2 0 .4 0 .5.4.2.5.6 1.6.7 1.7.2.2.1.3 0 .5 0 .1-.1.3-.2.4-.1.2-.2.3 0 .6.3.5.7 1 1.3 1.4.7.4 1.1.6 1.3.6s.3 0 .4-.2l.6-.8c.2-.2.3-.3.5-.2l1.7.8c.3.1.5.2.6.4.2.2.2.6 0 1z" fill="currentColor"></path>
+</svg>
+</span>
+<span>WhatsApp</span>
+</a>
+<a class="contacts__icon-link" href="https://vk.com/lebedevaksenia999" rel="noopener" target="_blank">
+<span aria-hidden="true">
+<svg focusable="false" viewbox="0 0 24 24">
+<path d="M18.9 5H5.1C3 5 1 7.1 1 9.2v5.6C1 17.9 3 20 5.1 20h13.8c2.1 0 4.1-2.1 4.1-4.2V9.2C23 7.1 21 5 18.9 5zm-.4 10.6h-1.3c-.5 0-.7-.4-1.6-1.4-.8-.8-1-.7-1.2-.7-.2.1-.3.3-.3.7 0 .4-.2.8-.8.8-.7 0-2.1-.2-3.3-1.7-1.3-1.3-1.8-3.6-1.8-3.7 0-.2.1-.4.3-.4h1.3c.3 0 .4.2.4.3.2.6.6 1.8.9 2.1.2.2.3.2.5.2.2 0 .3-.1.3-.4v-1.6c0-.5.1-.7.6-.7h2c.2 0 .3.1.3.4 0 .5-.7.8-.7 1.3 0 .3.2.5.7 1 .4.6.7 1.1.8 1.3.1.3 0 .5-.3.5z" fill="currentColor"></path>
+</svg>
+</span>
+<span>VK</span>
+</a>
+</div>
+</div>
+<div class="contacts__secondary">
+<div class="contacts__note">
+<h3 class="contacts__note-title">Запись</h3>
+<p>Сейчас запись ведется через сообщения и телефон: просто напишите или позвоните, расскажите о запросе и почувствуйте как внутри откликается встреча.</p>
+<p>Скоро здесь появится форма для записи, но уже сейчас можно выбрать удобный способ связи и задать любой вопрос.</p>
+</div>
+</div>
+</div>
+</section>
+</main>
+<footer class="site-footer">
+<div class="container site-footer__inner">
+<p class="site-footer__text">© 2025 Живое пространство Ксении. Бережное присутствие и возвращение к себе.</p>
+</div>
+</footer>
+<script>
+(function(){
+  const wrap = document.querySelector('#pricing [data-price-tables]');
+  const toggleBtn = document.querySelector('#pricing [data-price-toggle]');
+  if(!wrap || !toggleBtn) return;
+  const groupTable = wrap.querySelector('[data-table="group"]');
+  const indivTable = wrap.querySelector('[data-table="indiv"]');
+  function measure(el){ return el.getBoundingClientRect().height; }
+  function setMode(mode){
+    const show = mode === 'group' ? groupTable : indivTable;
+    const hide = mode === 'group' ? indivTable : groupTable;
+    wrap.dataset.mode = mode;
+    toggleBtn.setAttribute('aria-pressed', String(mode === 'indiv'));
+    hide.hidden = false; show.hidden = false;
+    wrap.style.height = measure(show) + 'px';
+    hide.classList.remove('is-active');
+    show.classList.add('is-active');
+    setTimeout(function(){ hide.hidden = true; wrap.style.height=''; }, 360);
+    // move thumb
+    toggleBtn.classList.toggle('is-right', mode === 'indiv');
+  }
+  toggleBtn.addEventListener('click', function(){
+    const next = wrap.dataset.mode === 'group' ? 'indiv' : 'group';
+    setMode(next);
+  });
+  toggleBtn.addEventListener('keydown', function(e){
+    if(e.key === 'ArrowLeft') setMode('group');
+    if(e.key === 'ArrowRight') setMode('indiv');
+  });
+  // init
+  indivTable.hidden = true; groupTable.hidden = false;
+  wrap.dataset.mode = 'group';
+  toggleBtn.classList.remove('is-right');
+})();
+</script>
+<script>
+(function () {
+  // Делегирование на общий контейнер секции
+  const grid = document.querySelector('.moments-grid') || document;
+  grid.addEventListener('click', function (e) {
+    const btn = e.target.closest('.js-more');
+    if (!btn) return;
+
+    const card = btn.closest('.moment-card');
+    const details = card.querySelector('.card-details');
+    const inner = card.querySelector('.card-details-inner');
+    if (!details || !inner) return;
+
+    const isOpen = card.getAttribute('data-expanded') === 'true';
+
+    // Анимируем высоту вручную, чтобы переход был гладким
+    if (!isOpen) {
+      // раскрываем
+      const target = inner.scrollHeight;
+      details.style.height = target + 'px';
+      card.setAttribute('data-expanded', 'true');
+      btn.classList.add('is-active');
+      btn.setAttribute('aria-expanded', 'true');
+      btn.textContent = 'Свернуть';
+      // по окончании анимации очищаем инлайн, чтобы раздел тянулся по контенту
+      details.addEventListener('transitionend', function tidy(ev){
+        if (ev.propertyName === 'height') {
+          details.style.height = 'auto';
+          details.removeEventListener('transitionend', tidy);
+        }
+      });
+    } else {
+      // сворачиваем
+      const current = details.scrollHeight;
+      details.style.height = current + 'px'; // фиксируем текущую
+      // принудительный reflow
+      void details.offsetHeight;
+      details.style.height = '0px';
+      card.setAttribute('data-expanded', 'false');
+      btn.classList.remove('is-active');
+      btn.setAttribute('aria-expanded', 'false');
+      btn.textContent = 'Подробнее';
+    }
+  });
+})();
+</script>
+<script src="theme.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/vanilla-tilt@1.8.0/dist/vanilla-tilt.min.js"></script>
+<script>
+  VanillaTilt.init(
+    document.querySelectorAll(".button, .btn, .retreat-card__cta, .contacts__icon-link"),
+    {
+      max: 15,
+      speed: 400,
+      glare: true,
+      "max-glare": 0.35,
+      scale: 1.04
+    }
+  );
+</script>
+
+
+</body>
+</html>
+
+
+
+

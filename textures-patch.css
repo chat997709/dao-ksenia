@@ -1,0 +1,211 @@
+
+/* textures-patch.css. Safe fallback for header textures with alternative filenames */
+:root {
+  --nav-birch: url("nav_birch.jpg"), url("header-birch-UI.jpg");
+  --nav-pine: url("nav_pine_graphite.jpg"), url("graphite_pine_nav_texture.jpg");
+  --nav-overlay-light: rgba(255,255,255,0.08);
+  --nav-overlay-dark: rgba(0,0,0,0.22);
+}
+
+/* Common header containers */
+header, .site-header, nav, .navbar, .topbar, .nav, .main-nav {
+  position: relative;
+  z-index: 20;
+  background-image: var(--nav-birch) !important;
+  background-size: cover !important;
+  background-repeat: repeat !important;
+  background-position: center !important;
+}
+
+/* Overlay for readability */
+header::before, .site-header::before, nav::before, .navbar::before, .topbar::before, .nav::before, .main-nav::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: var(--nav-overlay-light);
+}
+
+/* Dark theme variants */
+body.dark header,
+body.dark .site-header,
+body.dark nav,
+body.dark .navbar,
+body.dark .topbar,
+body.dark .nav,
+body.theme-dark header,
+body.theme-dark .site-header,
+body.theme-dark nav,
+body.theme-dark .navbar,
+body.theme-dark .topbar,
+body.theme-dark .nav,
+.theme-dark header,
+.theme-dark .site-header,
+.theme-dark nav,
+.theme-dark .navbar,
+.theme-dark .topbar,
+.theme-dark .nav,
+[data-theme="dark"] header,
+[data-theme="dark"] .site-header,
+[data-theme="dark"] nav,
+[data-theme="dark"] .navbar,
+[data-theme="dark"] .topbar,
+[data-theme="dark"] .nav {
+  background-image: var(--nav-pine) !important;
+}
+
+body.dark header::before,
+body.dark .site-header::before,
+body.dark nav::before,
+body.dark .navbar::before,
+body.dark .topbar::before,
+body.dark .nav::before,
+body.theme-dark header::before,
+body.theme-dark .site-header::before,
+body.theme-dark nav::before,
+body.theme-dark .navbar::before,
+body.theme-dark .topbar::before,
+body.theme-dark .nav::before,
+.theme-dark header::before,
+.theme-dark .site-header::before,
+.theme-dark nav::before,
+.theme-dark .navbar::before,
+.theme-dark .topbar::before,
+.theme-dark .nav::before,
+[data-theme="dark"] header::before,
+[data-theme="dark"] .site-header::before,
+[data-theme="dark"] nav::before,
+[data-theme="dark"] .navbar::before,
+[data-theme="dark"] .topbar::before,
+[data-theme="dark"] .nav::before {
+  background: var(--nav-overlay-dark);
+}
+
+/* Keep header above hero backgrounds */
+header, .site-header, nav, .navbar, .topbar { isolation: isolate; }
+/* Текстуры навигации и кнопок меню */
+:root {
+  --nav-wood-light: url("images/nav_light_birch.jpg?v=1");
+  --nav-wood-dark:  url("images/nav_dark_graphite.jpg?v=1");
+  --tab-wood-light: url("images/nav_light_birch.jpg?v=1");
+  --tab-wood-dark:  url("images/nav_dark_graphite.jpg?v=1");
+}
+
+/* Шапка навигации. Держим только фон и тени, без изменения размеров и сетки */
+.header, .site-header, .topbar, .nav-wrapper {
+  background-image: var(--nav-wood-light);
+  background-size: 520px auto;
+  background-repeat: repeat-x;
+  background-position: top center;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.25);
+}
+
+/* Темная тема для шапки */
+.theme-dark .header,
+.theme-dark .site-header,
+.theme-dark .topbar,
+.theme-dark .nav-wrapper {
+  background-image: var(--nav-wood-dark);
+}
+
+/* Чипы и кнопки навигации сверху */
+nav .nav, .nav .chip, .nav .btn, .nav .nav-link,
+.navbar .nav-link, .menu .btn, .top-nav .nav-btn {
+  background-image: var(--tab-wood-light);
+  background-size: 260px auto;
+  background-repeat: repeat;
+  border-radius: 12px;
+  border: 1px solid rgba(0,0,0,.18);
+  box-shadow:
+    0 1px 0 rgba(255,255,255,.55) inset,
+    0 8px 18px rgba(0,0,0,.15),
+    0 1px 2px rgba(0,0,0,.20);
+  transition: transform .18s ease, box-shadow .18s ease, filter .18s ease;
+}
+
+/* Темная тема для чипов */
+.theme-dark nav .nav,
+.theme-dark .nav .chip,
+.theme-dark .nav .btn,
+.theme-dark .nav .nav-link,
+.theme-dark .navbar .nav-link,
+.theme-dark .menu .btn,
+.theme-dark .top-nav .nav-btn {
+  background-image: var(--tab-wood-dark);
+  border: 1px solid rgba(255,255,255,.16);
+}
+
+/* Активное и наведение. Легкий объем без скачков */
+.nav .btn:hover,
+.nav .nav-link:hover,
+.menu .btn:hover,
+.top-nav .nav-btn:hover {
+  transform: translateY(-1px);
+  box-shadow:
+    0 2px 0 rgba(255,255,255,.55) inset,
+    0 14px 26px rgba(0,0,0,.18),
+    0 2px 6px rgba(0,0,0,.22);
+  filter: brightness(1.03);
+}
+
+.nav .btn:active,
+.nav .nav-link:active,
+.menu .btn:active,
+.top-nav .nav-btn:active {
+  transform: translateY(0);
+  box-shadow:
+    0 1px 0 rgba(255,255,255,.5) inset,
+    0 8px 18px rgba(0,0,0,.16),
+    0 1px 3px rgba(0,0,0,.20);
+}
+
+/* Мобильное выпадающее меню, если у тебя есть отдельный контейнер */
+.mobile-nav, .drawer-nav {
+  background-image: var(--nav-wood-light);
+  background-size: 480px auto;
+  background-repeat: repeat;
+}
+
+.theme-dark .mobile-nav,
+.theme-dark .drawer-nav {
+  background-image: var(--nav-wood-dark);
+}
+/* снимаем обводки и внутренний штрих в темной теме */
+.theme-dark .intro,
+.theme-dark .intro *,
+.theme-dark .hero,
+.theme-dark .hero *,
+.theme-dark .hero::before,
+.theme-dark .hero::after {
+  border: 0 !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+  background-clip: padding-box !important;
+}
+
+/* у навигационных кнопок бывает легкий внутренний штрих */
+.theme-dark .nav a,
+.theme-dark .nav button {
+  border: 0 !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+}
+
+/* если рамку рисовал псевдоэлемент подложки */
+.theme-dark .intro-overlay::before,
+.theme-dark .intro-overlay::after,
+.theme-dark .hero-overlay::before,
+.theme-dark .hero-overlay::after {
+  content: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+/* аккуратный фон без светлой кромки для темной подложки */
+.theme-dark .intro .card,
+.theme-dark .hero .card,
+.theme-dark .glass,
+.theme-dark .panel {
+  background-color: rgba(12, 12, 12, 0.55) !important;
+  background-clip: padding-box !important;
+}
